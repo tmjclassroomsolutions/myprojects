@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0284c7" />
+    <title>Daily Math Sprint — Official Android Download</title>
+    <meta
+      name="description"
+      content="Download the official Daily Math Sprint Android app by Teacher MJ. Automatically picks the right version for your phone or tablet."
+    />
+    <link rel="icon" type="image/png" href="./icon.png" />
+    <link rel="apple-touch-icon" href="./icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #fdfaf5;
+        --bg-soft: #f3ede2;
+        --surface: #ffffff;
+        --border: #e7dfd1;
+        --text: #1c1917;
+        --muted: #6b6258;
+        --brand: #b44b12;
+        --brand-dark: #933c0d;
+        --sky: #0284c7;
+        --sky-soft: #e0f2fe;
+        --green: #15803d;
+        --green-soft: #dcfce7;
+        --amber-soft: #fef3c7;
+        --amber-text: #92400e;
+        --shadow: 0 12px 32px rgba(28, 25, 23, 0.08);
+        --radius: 20px;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141210;
+          --bg-soft: #1e1b18;
+          --surface: #1d1a17;
+          --border: #332e29;
+          --text: #f5f2ed;
+          --muted: #a89f94;
+          --sky-soft: rgba(2, 132, 199, 0.18);
+          --green-soft: rgba(21, 128, 61, 0.22);
+          --amber-soft: rgba(217, 119, 6, 0.2);
+          --amber-text: #fcd34d;
+          --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .wrap {
+        width: 100%;
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 16px;
+      }
+
+      /* Header */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(253, 250, 245, 0.88);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        header {
+          background: rgba(20, 18, 16, 0.88);
+        }
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 62px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 15px;
+      }
+
+      .brand img {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        object-fit: cover;
+        border: 1px solid var(--border);
+      }
+
+      .nav-link {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--muted);
+        text-decoration: none;
+        padding: 6px 10px;
+        border-radius: 10px;
+        white-space: nowrap;
+      }
+
+      .nav-link:hover {
+        color: var(--text);
+        background: var(--bg-soft);
+      }
+
+      /* Hero */
+      .hero {
+        padding: 36px 0 24px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+        align-items: center;
+      }
+
+      @media (min-width: 780px) {
+        .hero {
+          padding: 52px 0 32px;
+          grid-template-columns: 1.15fr 0.85fr;
+          gap: 36px;
+        }
+      }
+
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        padding: 4px 10px;
+        border-radius: 999px;
+      }
+
+      .pill-green {
+        background: var(--green-soft);
+        color: var(--green);
+      }
+
+      .pill-sky {
+        background: var(--sky-soft);
+        color: var(--sky);
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        font-family: 'Fredoka', 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: clamp(2rem, 5vw, 3rem);
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+      }
+
+      .subtitle {
+        margin: 0 0 18px;
+        font-size: 16px;
+        color: var(--muted);
+        max-width: 52ch;
+      }
+
+      .feature-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .feature-chips li {
+        font-size: 12px;
+        font-weight: 700;
+        padding: 6px 11px;
+        border-radius: 12px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+      }
+
+      /* Download Card */
+      .dl-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 22px;
+      }
+
+      .dl-head {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+
+      .dl-head img {
+        width: 60px;
+        height: 60px;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        flex-shrink: 0;
+      }
+
+      .dl-title {
+        font-weight: 800;
+        font-size: 17px;
+        margin: 0;
+      }
+
+      .dl-meta {
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 600;
+        margin-top: 2px;
+      }
+
+      .detect-box {
+        background: var(--sky-soft);
+        color: var(--sky);
+        border-radius: 14px;
+        padding: 10px 12px;
+        font-size: 12.5px;
+        font-weight: 700;
+        margin-bottom: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .detect-box.warn {
+        background: var(--amber-soft);
+        color: var(--amber-text);
+      }
+
+      .detect-label {
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        opacity: 0.85;
+      }
+
+      .btn-primary {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 14px 18px;
+        border: none;
+        border-radius: 14px;
+        background: var(--brand);
+        color: #fff;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 800;
+        text-decoration: none;
+        cursor: pointer;
+        transition: transform 0.12s ease, background 0.15s ease;
+      }
+
+      .btn-primary:hover {
+        background: var(--brand-dark);
+      }
+
+      .btn-primary:active {
+        transform: scale(0.98);
+      }
+
+      .btn-primary[aria-disabled='true'] {
+        opacity: 0.65;
+        pointer-events: none;
+      }
+
+      .btn-sub {
+        display: block;
+        text-align: center;
+        margin-top: 10px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      .trust-line {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+        font-size: 11.5px;
+        color: var(--muted);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .sha {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 10.5px;
+        word-break: break-all;
+        color: var(--muted);
+        background: var(--bg-soft);
+        padding: 6px 8px;
+        border-radius: 8px;
+        margin-top: 4px;
+      }
+
+      /* Accordion / Other versions */
+      details {
+        margin-top: 14px;
+        border-top: 1px solid var(--border);
+        padding-top: 12px;
+      }
+
+      summary {
+        cursor: pointer;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--muted);
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      summary::-webkit-details-marker {
+        display: none;
+      }
+
+      summary::after {
+        content: '+';
+        font-size: 16px;
+        font-weight: 800;
+      }
+
+      details[open] summary::after {
+        content: '−';
+      }
+
+      .variant-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .variant-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        text-decoration: none;
+        font-size: 12.5px;
+      }
+
+      .variant-item:hover {
+        border-color: var(--brand);
+      }
+
+      .variant-name {
+        font-weight: 800;
+      }
+
+      .variant-desc {
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .variant-dl {
+        font-size: 11.5px;
+        font-weight: 800;
+        color: var(--brand);
+        white-space: nowrap;
+      }
+
+      /* Sections */
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin: 16px 0 36px;
+      }
+
+      @media (min-width: 720px) {
+        .grid-2 {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 20px;
+      }
+
+      .panel h2 {
+        margin: 0 0 12px;
+        font-family: 'Fredoka', 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 19px;
+      }
+
+      .steps {
+        margin: 0;
+        padding-left: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font-size: 14px;
+      }
+
+      .steps strong {
+        display: block;
+        color: var(--text);
+      }
+
+      .steps span {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .notes {
+        font-size: 13.5px;
+        color: var(--muted);
+        white-space: pre-wrap;
+        margin: 0;
+      }
+
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 22px 0 32px;
+        text-align: center;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      footer a {
+        font-weight: 700;
+        text-decoration: none;
+        color: var(--brand);
+      }
+
+      .error-banner {
+        display: none;
+        background: var(--amber-soft);
+        color: var(--amber-text);
+        border-radius: 12px;
+        padding: 10px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="https://tmjclassroomsolutions.github.io/myprojects/#projects">
+          <img src="./icon.png" alt="Daily Math Sprint icon" />
+          <span>Daily Math Sprint</span>
+        </a>
+        <nav>
+          <a class="nav-link" href="https://tmjclassroomsolutions.github.io/myprojects/#projects">← All Projects</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <div>
+          <div class="pill-row">
+            <span class="pill pill-green">Free</span>
+            <span class="pill pill-sky">Grades 1–7 · Offline Ready</span>
+          </div>
+          <h1>Daily Math Sprint</h1>
+          <p class="subtitle">
+            Fast-paced daily mental math game by Teacher MJ designed to help learners build speed, focus, and accuracy—on phones and tablets.
+          </p>
+          <ul class="feature-chips">
+            <li>105+ Curriculum Levels</li>
+            <li>Daily Streak &amp; Missions</li>
+            <li>Barya Rewards &amp; Store</li>
+            <li>Phone &amp; Tablet Ready</li>
+          </ul>
+        </div>
+
+        <aside class="dl-card" aria-label="Official APK Download">
+          <div class="dl-head">
+            <img src="./icon.png" alt="Daily Math Sprint" />
+            <div>
+              <p class="dl-title" id="release-title">Daily Math Sprint</p>
+              <p class="dl-meta" id="release-meta">Checking latest official release…</p>
+            </div>
+          </div>
+
+          <div id="error-banner" class="error-banner"></div>
+
+          <div class="detect-box" id="detect-box">
+            <span class="detect-label" id="detect-label">Checking your device</span>
+            <span id="detect-text">Selecting the safest APK for your phone or tablet…</span>
+          </div>
+
+          <a
+            id="primary-dl-btn"
+            class="btn-primary"
+            href="https://github.com/tmjclassroomsolutions/dailymathsprint_releases/releases/latest"
+            aria-disabled="true"
+          >
+            Preparing Download…
+          </a>
+          <span class="btn-sub" id="primary-dl-sub">Official HTTPS download from GitHub Releases</span>
+
+          <div class="trust-line">
+            <span>✓ Verified publisher: <strong>tmjclassroomsolutions</strong></span>
+            <span>✓ Zero ads · Safe for students</span>
+            <div id="sha-box" class="sha" style="display: none;"></div>
+          </div>
+
+          <details id="other-versions">
+            <summary>Choose a different Android version</summary>
+            <div class="variant-list" id="variant-list"></div>
+          </details>
+        </aside>
+      </section>
+
+      <section class="grid-2">
+        <div class="panel">
+          <h2>How to Install Safely</h2>
+          <ol class="steps">
+            <li>
+              <strong>Tap the download button above</strong>
+              <span>This page automatically picks the right version for your device—no guessing needed.</span>
+            </li>
+            <li>
+              <strong>Open the downloaded APK file</strong>
+              <span>Check your browser's Downloads bar or your phone's notification shade.</span>
+            </li>
+            <li>
+              <strong>Allow install if prompted</strong>
+              <span>Tap <em>Settings</em> → turn on <em>Allow from this source</em>, then tap <em>Install</em>.</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="panel">
+          <h2 id="notes-heading">What's New</h2>
+          <p class="notes" id="release-notes">Loading release notes…</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>
+          Official download page for <strong>Daily Math Sprint</strong> by Teacher MJ ·
+          <a href="https://github.com/tmjclassroomsolutions/dailymathsprint_releases/releases">All Releases</a>
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const OWNER = 'tmjclassroomsolutions';
+        const REPO = 'dailymathsprint_releases';
+        const API_URL = `https://api.github.com/repos/${OWNER}/${REPO}/releases/latest`;
+        const RELEASES_PAGE = `https://github.com/${OWNER}/${REPO}/releases`;
+        const ALLOWED_PREFIX = `https://github.com/${OWNER}/${REPO}/releases/download/`;
+
+        const elTitle = document.getElementById('release-title');
+        const elMeta = document.getElementById('release-meta');
+        const elDetectBox = document.getElementById('detect-box');
+        const elDetectLabel = document.getElementById('detect-label');
+        const elDetectText = document.getElementById('detect-text');
+        const elBtn = document.getElementById('primary-dl-btn');
+        const elSub = document.getElementById('primary-dl-sub');
+        const elSha = document.getElementById('sha-box');
+        const elVariants = document.getElementById('variant-list');
+        const elNotesHeading = document.getElementById('notes-heading');
+        const elNotes = document.getElementById('release-notes');
+        const elError = document.getElementById('error-banner');
+
+        const ABI_INFO = {
+          'arm64-v8a': {
+            title: 'Modern Android (arm64-v8a)',
+            short: 'Most phones & tablets (2018+)',
+          },
+          'armeabi-v7a': {
+            title: 'Older Android (armeabi-v7a)',
+            short: '32-bit / older budget phones',
+          },
+          x86_64: {
+            title: 'x86_64 / Chromebook',
+            short: 'Intel/AMD tablets & emulators',
+          },
+          universal: {
+            title: 'Universal APK',
+            short: 'Works on all Android phones & tablets',
+          },
+        };
+
+        function formatBytes(bytes) {
+          if (!bytes || bytes <= 0) return '';
+          const mb = bytes / (1024 * 1024);
+          return `${mb.toFixed(1)} MB`;
+        }
+
+        function isSafeDownloadUrl(url) {
+          return typeof url === 'string' && url.startsWith(ALLOWED_PREFIX) && url.endsWith('.apk');
+        }
+
+        function classifyAsset(name) {
+          const lower = name.toLowerCase();
+          if (lower.includes('arm64-v8a')) return 'arm64-v8a';
+          if (lower.includes('armeabi-v7a')) return 'armeabi-v7a';
+          if (lower.includes('x86_64')) return 'x86_64';
+          if (lower.includes('universal')) return 'universal';
+          return null;
+        }
+
+        async function detectDevice() {
+          const ua = navigator.userAgent || '';
+          const isAndroid = /android/i.test(ua);
+          const isIOS = /iphone|ipad|ipod/i.test(ua);
+          const isDesktop = !isAndroid && !isIOS;
+
+          let arch = 'universal';
+          let confidence = 'safe-default';
+
+          // Modern Chromium User-Agent Client Hints (Android Chrome / Edge / Brave)
+          if (navigator.userAgentData && typeof navigator.userAgentData.getHighEntropyValues === 'function') {
+            try {
+              const hints = await navigator.userAgentData.getHighEntropyValues([
+                'architecture',
+                'bitness',
+                'platform',
+              ]);
+              const platform = (hints.platform || '').toLowerCase();
+              const rawArch = (hints.architecture || '').toLowerCase();
+              const bitness = String(hints.bitness || '');
+
+              if (platform.includes('android') || isAndroid) {
+                if (rawArch.includes('arm') && bitness === '64') {
+                  arch = 'arm64-v8a';
+                  confidence = 'detected';
+                } else if (rawArch.includes('arm') && bitness === '32') {
+                  arch = 'armeabi-v7a';
+                  confidence = 'detected';
+                } else if (rawArch.includes('x86') && bitness === '64') {
+                  arch = 'x86_64';
+                  confidence = 'detected';
+                }
+              }
+            } catch {
+              // Ignore and fall back to UA string
+            }
+          }
+
+          // UA fallback when Client Hints are unavailable (e.g., Firefox / Huawei Browser)
+          if (confidence !== 'detected' && isAndroid) {
+            if (/arm64|aarch64/i.test(ua)) {
+              arch = 'arm64-v8a';
+              confidence = 'detected';
+            } else if (/x86_64|amd64/i.test(ua)) {
+              arch = 'x86_64';
+              confidence = 'detected';
+            } else if (/armv7|armeabi/i.test(ua)) {
+              arch = 'armeabi-v7a';
+              confidence = 'detected';
+            }
+          }
+
+          return { isAndroid, isIOS, isDesktop, arch, confidence };
+        }
+
+        function formatDate(iso) {
+          if (!iso) return '';
+          try {
+            return new Date(iso).toLocaleDateString(undefined, {
+              year: 'numeric',
+              month: 'short',
+              day: 'numeric',
+            });
+          } catch {
+            return '';
+          }
+        }
+
+        function renderReleaseNotes(tag, body) {
+          elNotesHeading.textContent = tag ? `What's New in ${tag}` : "What's New";
+          if (!body || !body.trim()) {
+            elNotes.textContent = 'Visit GitHub Releases to view full details for this version.';
+            return;
+          }
+          // Strip simple markdown heading markers for clean plain-text display
+          const clean = body
+            .replace(/^#{1,6}\s*/gm, '')
+            .replace(/\*\*(.*?)\*\*/g, '$1')
+            .trim();
+          elNotes.textContent = clean;
+        }
+
+        function renderFallback() {
+          elError.style.display = 'block';
+          elError.textContent = 'Could not load the latest release details automatically. You can still download safely from GitHub Releases.';
+          elMeta.textContent = 'Official GitHub Releases';
+          elDetectBox.className = 'detect-box warn';
+          elDetectLabel.textContent = 'Direct Releases Link';
+          elDetectText.textContent = 'Open the official page to pick the Universal APK (works on all Android phones & tablets).';
+          elBtn.href = RELEASES_PAGE;
+          elBtn.removeAttribute('aria-disabled');
+          elBtn.textContent = 'Open Official Releases';
+          elSub.textContent = `github.com/${OWNER}/${REPO}`;
+          elNotes.textContent = 'Tap the button above to view the latest release notes and download the verified APK.';
+        }
+
+        async function init() {
+          const [device, release] = await Promise.all([
+            detectDevice(),
+            fetch(API_URL, { headers: { Accept: 'application/vnd.github+json' } })
+              .then((r) => (r.ok ? r.json() : null))
+              .catch(() => null),
+          ]);
+
+          if (!release || !Array.isArray(release.assets)) {
+            renderFallback();
+            return;
+          }
+
+          const tag = release.tag_name || '';
+          const published = formatDate(release.published_at);
+          elTitle.textContent = release.name || `Daily Math Sprint ${tag}`;
+          elMeta.textContent = [tag, published].filter(Boolean).join(' · ');
+          renderReleaseNotes(tag, release.body);
+
+          // Only accept APKs from the official repository download prefix
+          const apkMap = {};
+          for (const asset of release.assets) {
+            if (!isSafeDownloadUrl(asset.browser_download_url)) continue;
+            const key = classifyAsset(asset.name);
+            if (key) apkMap[key] = asset;
+          }
+
+          // Pick exact detected ABI if available, otherwise fall back safely to universal
+          const chosenKey = apkMap[device.arch] ? device.arch : apkMap.universal ? 'universal' : Object.keys(apkMap)[0];
+          const chosen = chosenKey ? apkMap[chosenKey] : null;
+
+          if (!chosen) {
+            renderFallback();
+            return;
+          }
+
+          // Device banner messaging
+          if (device.isIOS) {
+            elDetectBox.className = 'detect-box warn';
+            elDetectLabel.textContent = 'iPhone / iPad Detected';
+            elDetectText.textContent = 'This app is for Android phones & tablets. Download the Universal APK here only if transferring to an Android device.';
+          } else if (device.isDesktop) {
+            elDetectBox.className = 'detect-box';
+            elDetectLabel.textContent = 'Computer Detected';
+            elDetectText.textContent = 'Selected the Universal APK — works on all Android phones & tablets. Open this link on your phone for automatic matching.';
+          } else if (device.confidence === 'detected' && chosenKey === device.arch) {
+            elDetectBox.className = 'detect-box';
+            elDetectLabel.textContent = '✓ Best Match for Your Device';
+            elDetectText.textContent = `${ABI_INFO[chosenKey].title} — automatically selected for your phone or tablet.`;
+          } else {
+            elDetectBox.className = 'detect-box';
+            elDetectLabel.textContent = '✓ Safe Universal Version';
+            elDetectText.textContent = 'Selected the Universal APK so it installs cleanly on any Android phone or tablet (including Huawei).';
+          }
+
+          const sizeLabel = formatBytes(chosen.size);
+          elBtn.href = chosen.browser_download_url;
+          elBtn.removeAttribute('aria-disabled');
+          elBtn.textContent = `Download ${tag || 'APK'}${sizeLabel ? ` (${sizeLabel})` : ''}`;
+          elSub.textContent = `${chosen.name}`;
+
+          if (chosen.digest && String(chosen.digest).startsWith('sha256:')) {
+            elSha.style.display = 'block';
+            elSha.textContent = `SHA-256: ${String(chosen.digest).slice(7)}`;
+          }
+
+          // Render manual selector inside <details>
+          const order = ['universal', 'arm64-v8a', 'armeabi-v7a', 'x86_64'];
+          elVariants.innerHTML = '';
+          for (const key of order) {
+            const asset = apkMap[key];
+            if (!asset) continue;
+            const info = ABI_INFO[key];
+            const a = document.createElement('a');
+            a.className = 'variant-item';
+            a.href = asset.browser_download_url;
+
+            const left = document.createElement('div');
+            const name = document.createElement('div');
+            name.className = 'variant-name';
+            name.textContent = info.title + (key === chosenKey ? ' (Recommended)' : '');
+            const desc = document.createElement('div');
+            desc.className = 'variant-desc';
+            desc.textContent = `${info.short}${asset.size ? ` · ${formatBytes(asset.size)}` : ''}`;
+            left.appendChild(name);
+            left.appendChild(desc);
+
+            const right = document.createElement('span');
+            right.className = 'variant-dl';
+            right.textContent = 'Download →';
+
+            a.appendChild(left);
+            a.appendChild(right);
+            elVariants.appendChild(a);
+          }
+        }
+
+        init();
+      })();
+    </script>
+  </body>
+</html>
