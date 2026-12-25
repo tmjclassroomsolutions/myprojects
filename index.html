@@ -89,7 +89,7 @@
 
     .container {
       width: 100%;
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 0 20px;
     }
@@ -202,16 +202,16 @@
 
     /* Hero */
     .hero {
-      padding: 56px 0 44px;
+      padding: 40px 0 34px;
       border-bottom: 1px solid var(--border);
       background:
-        radial-gradient(640px 280px at 85% 0%, var(--accent-soft), transparent 70%),
+        radial-gradient(640px 260px at 85% 0%, var(--accent-soft), transparent 70%),
         var(--surface);
     }
 
     @media (min-width: 768px) {
       .hero {
-        padding: 76px 0 56px;
+        padding: 52px 0 40px;
       }
     }
 
@@ -391,17 +391,25 @@
       box-shadow: var(--shadow-sm);
     }
 
-    /* Project Cards */
+    /* Project Cards: 1 col mobile -> 2 col tablet -> 4 balanced cols desktop */
     .grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 18px;
+      gap: 16px;
+      align-items: stretch;
     }
 
-    @media (min-width: 740px) {
+    @media (min-width: 620px) {
       .grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px;
+        gap: 18px;
+      }
+    }
+
+    @media (min-width: 1060px) {
+      .grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
       }
     }
 
@@ -409,13 +417,14 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px;
+      padding: 20px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
       min-width: 0;
+      height: 100%;
       transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
@@ -432,19 +441,20 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .card-identity {
       display: flex;
-      align-items: center;
-      gap: 14px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
       min-width: 0;
     }
 
     .app-icon {
-      width: 50px;
-      height: 50px;
+      width: 48px;
+      height: 48px;
       flex-shrink: 0;
       border-radius: 13px;
       background: #0f766e;
@@ -472,14 +482,15 @@
 
     .card-title {
       margin: 0;
-      font-size: 1.08rem;
+      font-size: 1.04rem;
       font-weight: 700;
       letter-spacing: -0.015em;
+      line-height: 1.25;
     }
 
     .card-platform {
-      margin: 2px 0 0;
-      font-size: 0.8rem;
+      margin: 3px 0 0;
+      font-size: 0.78rem;
       color: var(--text-muted);
     }
 
@@ -487,7 +498,7 @@
       flex-shrink: 0;
       padding: 3px 9px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
       border: 1px solid transparent;
     }
@@ -505,19 +516,37 @@
     }
 
     .card-desc {
-      margin: 14px 0 0;
-      font-size: 0.9rem;
+      margin: 12px 0 0;
+      font-size: 0.86rem;
       color: var(--text-secondary);
-      line-height: 1.55;
+      line-height: 1.5;
     }
 
     .card-foot {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 9px;
-      padding-top: 16px;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 14px;
+      margin-top: auto;
       border-top: 1px solid var(--border);
+    }
+
+    .card-foot .btn {
+      width: 100%;
+    }
+
+    .card-link-sub {
+      text-align: center;
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 4px 0 0;
+      transition: color 0.15s;
+    }
+
+    .card-link-sub:hover {
+      color: var(--accent);
     }
 
     /* School Portals Band */
@@ -758,7 +787,7 @@
           </div>
           <div class="card-foot">
             <a class="btn btn-sm btn-primary" href="./qrcode.html">Open Tool</a>
-            <a class="btn btn-sm btn-outline" href="./qrcode.html" download="Logo-QR-Generator.html">Download HTML</a>
+            <a class="card-link-sub" href="./qrcode.html" download="Logo-QR-Generator.html">Download offline HTML</a>
           </div>
         </article>
 
@@ -825,7 +854,7 @@
           </div>
           <div class="card-foot">
             <a class="btn btn-sm btn-primary" id="mathSprintDownloadBtn" href="https://github.com/tmjclassroomsolutions/dailymathsprint_releases/releases/latest/download/DailyMathSprint-v2.4.0-universal-release.apk">Download APK</a>
-            <a class="btn btn-sm btn-outline" href="https://github.com/tmjclassroomsolutions/dailymathsprint_releases/releases" target="_blank" rel="noopener">All Versions</a>
+            <a class="card-link-sub" href="https://github.com/tmjclassroomsolutions/dailymathsprint_releases/releases" target="_blank" rel="noopener">All versions</a>
           </div>
         </article>
       </div>
