@@ -3,65 +3,114 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('tmj_projects_theme');
+        const mode = saved === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', mode);
+        const meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.setAttribute('content', mode);
+      } catch (_) {}
+    })();
+  </script>
   <title>TMJ Classroom Solutions — Apps, Tools &amp; School Portals</title>
   <meta name="description" content="Free and paid apps, offline web tools, and custom school portals by TMJ Classroom Solutions." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Crect x='13' y='13' width='16' height='16' rx='4.5' fill='none' stroke='%23fff' stroke-width='4.5'/%3E%3Crect x='35' y='13' width='16' height='16' rx='4.5' fill='none' stroke='%23fff' stroke-width='4.5'/%3E%3Crect x='13' y='35' width='16' height='16' rx='4.5' fill='none' stroke='%23fff' stroke-width='4.5'/%3E%3Ccircle cx='43' cy='43' r='6.5' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23b84a1b'/%3E%3Crect x='13' y='13' width='16' height='16' rx='3' fill='none' stroke='%23fff' stroke-width='4.5'/%3E%3Crect x='35' y='13' width='16' height='16' rx='3' fill='none' stroke='%23fff' stroke-width='4.5'/%3E%3Crect x='13' y='35' width='16' height='16' rx='3' fill='none' stroke='%23fff' stroke-width='4.5'/%3E%3Crect x='37' y='37' width='12' height='12' rx='2' fill='%23f2b84b'/%3E%3C/svg%3E" />
   <style>
-    /* Default: Light Mode */
+    /* Default: Light Mode — Modern Warm Spice Palette */
     :root {
-      --bg: #f8fafc;
+      color-scheme: light dark;
+      --bg: #faf6f1;
       --surface: #ffffff;
-      --surface-alt: #f1f5f9;
-      --nav-bg: rgba(248, 250, 252, 0.85);
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --text: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --accent: #0f766e;
-      --accent-hover: #0d9488;
-      --accent-soft: #f0fdfa;
-      --accent-border: #ccfbf1;
-      --free-bg: #ecfdf5;
-      --free-text: #047857;
-      --free-border: #a7f3d0;
-      --paid-bg: #fffbeb;
-      --paid-text: #b45309;
-      --paid-border: #fde68a;
-      --indigo-soft: #eef2ff;
-      --indigo-text: #4338ca;
-      --indigo-border: #c7d2fe;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 10px 28px -12px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.04);
-      --radius: 16px;
+      --surface-alt: #f2ebe2;
+      --nav-bg: rgba(250, 246, 241, 0.9);
+      --border: #e3d5c5;
+      --border-strong: #c9b299;
+      --text: #22140d;
+      --text-secondary: #523728;
+      --text-muted: #6e5240;
+
+      /* Spice Accents: Paprika, Cayenne, Saffron & Cardamom */
+      --accent: #b84a1b;
+      --accent-hover: #963811;
+      --accent-soft: #fbeee6;
+      --accent-border: #ecc1a8;
+      --saffron: #c9821e;
+
+      --free-bg: #eef5ec;
+      --free-text: #2c5c26;
+      --free-border: #bed8b9;
+
+      --paid-bg: #fef4e2;
+      --paid-text: #8c5106;
+      --paid-border: #edd093;
+
+      /* Contrast Band (School Portals) */
+      --espresso-bg: #26160f;
+      --espresso-surface: #342017;
+      --espresso-border: #4d3225;
+      --espresso-text: #faf3ea;
+      --espresso-secondary: #decab7;
+      --espresso-muted: #be9f87;
+      --espresso-kicker-bg: rgba(242, 184, 75, 0.14);
+      --espresso-kicker-border: rgba(242, 184, 75, 0.38);
+      --espresso-kicker-text: #f5c96b;
+
+      --shadow-sm: 0 1px 2px rgba(34, 20, 13, 0.05);
+      --shadow-md: 0 12px 28px -14px rgba(34, 20, 13, 0.16), 0 2px 6px rgba(34, 20, 13, 0.05);
+      --radius-card: 8px;
+      --radius-ctrl: 6px;
+      --radius-tag: 4px;
     }
 
-    /* Optional Dark Mode (only when user toggles) */
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
+    }
+
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+    }
+
+    /* Dark Mode — Deep Roasted Spice Palette */
     :root[data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-alt: #182235;
-      --nav-bg: rgba(11, 17, 32, 0.84);
-      --border: #1e293b;
-      --border-strong: #334155;
-      --text: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --accent: #14b8a6;
-      --accent-hover: #2dd4bf;
-      --accent-soft: rgba(20, 184, 166, 0.12);
-      --accent-border: rgba(45, 212, 191, 0.25);
-      --free-bg: rgba(16, 185, 129, 0.14);
-      --free-text: #6ee7b7;
-      --free-border: rgba(52, 211, 153, 0.28);
-      --paid-bg: rgba(245, 158, 11, 0.14);
-      --paid-text: #fcd34d;
-      --paid-border: rgba(251, 191, 36, 0.28);
-      --indigo-soft: rgba(99, 102, 241, 0.14);
-      --indigo-text: #a5b4fc;
-      --indigo-border: rgba(129, 140, 248, 0.3);
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-      --shadow-md: 0 14px 34px -14px rgba(0, 0, 0, 0.55);
+      --bg: #140c08;
+      --surface: #1e130d;
+      --surface-alt: #2b1b13;
+      --nav-bg: rgba(20, 12, 8, 0.88);
+      --border: #3a271d;
+      --border-strong: #593d2e;
+      --text: #faf3eb;
+      --text-secondary: #ddc8b5;
+      --text-muted: #b59781;
+
+      --accent: #df6430;
+      --accent-hover: #ee7a49;
+      --accent-soft: rgba(223, 100, 48, 0.14);
+      --accent-border: rgba(223, 100, 48, 0.36);
+      --saffron: #e6a93c;
+
+      --free-bg: rgba(114, 174, 100, 0.14);
+      --free-text: #9fd892;
+      --free-border: rgba(114, 174, 100, 0.34);
+
+      --paid-bg: rgba(230, 169, 60, 0.14);
+      --paid-text: #f6ca73;
+      --paid-border: rgba(230, 169, 60, 0.34);
+
+      --espresso-bg: #1e130d;
+      --espresso-surface: #2a1b13;
+      --espresso-border: #4a3124;
+      --espresso-text: #faf3eb;
+      --espresso-secondary: #decab7;
+      --espresso-muted: #b89b84;
+      --espresso-kicker-bg: rgba(230, 169, 60, 0.14);
+      --espresso-kicker-border: rgba(230, 169, 60, 0.36);
+      --espresso-kicker-text: #f6ca73;
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 16px 34px -16px rgba(0, 0, 0, 0.65);
     }
 
     *, *::before, *::after {
@@ -87,16 +136,21 @@
       color: inherit;
     }
 
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
     .container {
       width: 100%;
       max-width: 1180px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding-inline: 18px;
     }
 
     @media (min-width: 640px) {
       .container {
-        padding: 0 28px;
+        padding-inline: 28px;
       }
     }
 
@@ -112,11 +166,11 @@
     }
 
     .nav-inner {
-      height: 64px;
+      min-height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 12px;
     }
 
     .brand {
@@ -124,7 +178,7 @@
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      font-weight: 700;
+      font-weight: 750;
       font-size: 0.95rem;
       letter-spacing: -0.015em;
       min-width: 0;
@@ -134,14 +188,14 @@
       width: 32px;
       height: 32px;
       flex-shrink: 0;
-      border-radius: 9px;
-      background: #0f766e;
+      border-radius: var(--radius-ctrl);
+      background: var(--accent);
       display: grid;
       place-items: center;
       color: #fff;
     }
 
-    .brand span {
+    .brand span:last-child {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -168,13 +222,13 @@
     }
 
     .nav-link {
-      padding: 6px 12px;
-      border-radius: 8px;
+      padding: 7px 12px;
+      border-radius: var(--radius-ctrl);
       font-size: 0.875rem;
       font-weight: 500;
       color: var(--text-secondary);
       text-decoration: none;
-      transition: color 0.15s, background 0.15s;
+      transition: color 0.15s ease, background 0.15s ease;
     }
 
     .nav-link:hover {
@@ -185,63 +239,88 @@
     .theme-btn {
       width: 36px;
       height: 36px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
+      border-radius: var(--radius-ctrl);
+      border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--text);
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     .theme-btn:hover {
-      border-color: var(--border-strong);
+      border-color: var(--accent);
       background: var(--surface-alt);
     }
 
-    /* Hero */
+    /* Hero — Modern Asymmetric Editorial Split */
     .hero {
-      padding: 40px 0 34px;
+      padding-block: 42px 44px;
       border-bottom: 1px solid var(--border);
       background:
-        radial-gradient(640px 260px at 85% 0%, var(--accent-soft), transparent 70%),
+        linear-gradient(135deg, transparent 58%, var(--accent-soft) 100%),
         var(--surface);
     }
 
-    @media (min-width: 768px) {
+    @media (min-width: 880px) {
       .hero {
-        padding: 52px 0 40px;
+        padding-block: 60px 56px;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (min-width: 880px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+        gap: 48px;
       }
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 4px 12px;
-      border-radius: 999px;
+      gap: 8px;
+      padding: 5px 10px;
+      border-radius: var(--radius-tag);
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
       color: var(--accent);
-      font-size: 0.78rem;
-      font-weight: 600;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       margin-bottom: 18px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 1px;
+      flex-shrink: 0;
     }
 
     .hero h1 {
       margin: 0;
-      max-width: 720px;
-      font-size: clamp(2rem, 4.4vw, 3.1rem);
+      max-width: 660px;
+      font-size: clamp(2rem, 4.4vw, 3.2rem);
       font-weight: 800;
       letter-spacing: -0.035em;
-      line-height: 1.08;
+      line-height: 1.06;
     }
 
     .hero-sub {
       margin: 16px 0 0;
-      max-width: 580px;
-      font-size: clamp(0.98rem, 1.5vw, 1.1rem);
+      max-width: 560px;
+      font-size: clamp(0.96rem, 1.4vw, 1.08rem);
       color: var(--text-secondary);
       line-height: 1.6;
     }
@@ -253,32 +332,65 @@
       margin-top: 26px;
     }
 
-    .hero-meta {
-      margin-top: 38px;
-      padding-top: 22px;
-      border-top: 1px solid var(--border);
+    /* Right-side structured summary panel */
+    .hero-panel {
+      display: grid;
+      grid-template-columns: 1fr;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius-card);
+      overflow: clip;
+    }
+
+    @media (min-width: 560px) and (max-width: 879px) {
+      .hero-panel {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .meta-item {
+      padding: 18px 20px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 24px 40px;
+      flex-direction: column;
+      gap: 3px;
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-item:first-child {
+      border-top: none;
+    }
+
+    @media (min-width: 560px) and (max-width: 879px) {
+      .meta-item {
+        border-top: none;
+        border-left: 1px solid var(--border);
+      }
+
+      .meta-item:first-child {
+        border-left: none;
+      }
     }
 
     .meta-item strong {
-      display: block;
-      font-size: 1.05rem;
-      font-weight: 700;
+      font-size: 1.02rem;
+      font-weight: 750;
       letter-spacing: -0.015em;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
     }
 
     .meta-item span {
       font-size: 0.82rem;
       color: var(--text-muted);
+      line-height: 1.4;
     }
 
-    /* Buttons */
+    /* Buttons — crisp rectangular style (no pill buttons) */
     .btn {
-      height: 42px;
+      min-height: 42px;
       padding: 0 18px;
-      border-radius: 10px;
+      border-radius: var(--radius-ctrl);
       border: 1px solid transparent;
       font-size: 0.88rem;
       font-weight: 600;
@@ -290,7 +402,7 @@
       gap: 7px;
       cursor: pointer;
       white-space: nowrap;
-      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
     }
 
     .btn:active {
@@ -298,18 +410,18 @@
     }
 
     .btn-sm {
-      height: 38px;
-      padding: 0 15px;
+      min-height: 38px;
+      padding: 0 14px;
       font-size: 0.84rem;
     }
 
     .btn-primary {
-      background: #0f766e;
+      background: var(--accent);
       color: #ffffff;
     }
 
     .btn-primary:hover {
-      background: #0d9488;
+      background: var(--accent-hover);
     }
 
     .btn-outline {
@@ -320,12 +432,23 @@
 
     .btn-outline:hover {
       background: var(--surface-alt);
-      border-color: var(--text-muted);
+      border-color: var(--accent);
+    }
+
+    .btn-outline-light {
+      background: transparent;
+      color: var(--espresso-text);
+      border-color: var(--espresso-border);
+    }
+
+    .btn-outline-light:hover {
+      background: var(--espresso-surface);
+      border-color: var(--espresso-kicker-text);
     }
 
     /* Sections */
     .section {
-      padding: 52px 0;
+      padding-block: 52px 48px;
     }
 
     .section-head {
@@ -345,8 +468,8 @@
 
     .section-title {
       margin: 0;
-      font-size: 1.45rem;
-      font-weight: 750;
+      font-size: 1.5rem;
+      font-weight: 800;
       letter-spacing: -0.025em;
     }
 
@@ -356,11 +479,11 @@
       color: var(--text-muted);
     }
 
-    /* Filters */
+    /* Filter control — rectangular segmented tabs */
     .filters {
       display: inline-flex;
-      padding: 4px;
-      border-radius: 11px;
+      padding: 3px;
+      border-radius: var(--radius-ctrl);
       background: var(--surface-alt);
       border: 1px solid var(--border);
       gap: 3px;
@@ -368,17 +491,17 @@
     }
 
     .filter-btn {
-      height: 32px;
-      padding: 0 14px;
-      border: none;
-      border-radius: 8px;
+      min-height: 34px;
+      padding: 0 15px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-tag);
       background: transparent;
       color: var(--text-secondary);
       font-size: 0.82rem;
       font-weight: 600;
       font-family: inherit;
       cursor: pointer;
-      transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
     .filter-btn:hover {
@@ -387,11 +510,12 @@
 
     .filter-btn.active {
       background: var(--surface);
-      color: var(--text);
+      color: var(--accent);
+      border-color: var(--border);
       box-shadow: var(--shadow-sm);
     }
 
-    /* Project Cards: 1 col mobile -> 2 col tablet -> 4 balanced cols desktop */
+    /* Project Cards — Equal Size & Subgrid-Aligned Regions */
     .grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -416,20 +540,22 @@
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: var(--radius-card);
       padding: 20px;
       box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
       min-width: 0;
       height: 100%;
+      grid-row: span 4;
+      display: grid;
+      /* Same-cascade fallback before subgrid */
+      grid-template-rows: auto auto 1fr auto;
+      grid-template-rows: subgrid;
+      row-gap: 0;
       transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
     .card:hover {
-      border-color: var(--border-strong);
+      border-color: var(--accent-border);
       box-shadow: var(--shadow-md);
     }
 
@@ -437,40 +563,34 @@
       display: none !important;
     }
 
+    /* Region 1: Icon + Status Tag */
     .card-top {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
-    }
-
-    .card-identity {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 12px;
-      min-width: 0;
+      padding-bottom: 14px;
     }
 
     .app-icon {
       width: 48px;
       height: 48px;
       flex-shrink: 0;
-      border-radius: 13px;
-      background: #0f766e;
+      border-radius: var(--radius-card);
+      background: var(--accent);
       display: grid;
       place-items: center;
       overflow: hidden;
       border: 1px solid var(--border);
     }
 
-    .app-icon.circle {
-      background: transparent;
-      border-radius: 50%;
+    .app-icon.clean-img {
+      background: var(--surface-alt);
     }
 
-    .app-icon.clean-img {
-      background: transparent;
+    .app-icon.pad-img {
+      background: #ffffff;
+      padding: 4px;
     }
 
     .app-icon img {
@@ -480,27 +600,21 @@
       display: block;
     }
 
-    .card-title {
-      margin: 0;
-      font-size: 1.04rem;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      line-height: 1.25;
+    .app-icon.pad-img img {
+      object-fit: contain;
     }
 
-    .card-platform {
-      margin: 3px 0 0;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
+    /* Status tags — sharp rectangular tags (no pill style) */
     .badge {
       flex-shrink: 0;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
       border: 1px solid transparent;
+      line-height: 1.3;
     }
 
     .badge-free {
@@ -515,19 +629,43 @@
       border-color: var(--paid-border);
     }
 
-    .card-desc {
-      margin: 12px 0 0;
-      font-size: 0.86rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
+    /* Region 2: Title & Platform */
+    .card-header {
+      padding-bottom: 10px;
     }
 
+    .card-title {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 750;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .card-platform {
+      margin: 4px 0 0;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* Region 3: Description */
+    .card-desc {
+      margin: 0;
+      padding-bottom: 18px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      align-self: start;
+    }
+
+    /* Region 4: Footer — identical height across all cards */
     .card-foot {
       display: flex;
       flex-direction: column;
       gap: 8px;
       padding-top: 14px;
-      margin-top: auto;
       border-top: 1px solid var(--border);
     }
 
@@ -535,31 +673,39 @@
       width: 100%;
     }
 
+    .card-link-slot {
+      min-height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .card-link-sub {
       text-align: center;
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--text-muted);
       text-decoration: none;
-      padding: 4px 0 0;
-      transition: color 0.15s;
+      transition: color 0.15s ease;
     }
 
     .card-link-sub:hover {
       color: var(--accent);
+      text-decoration: underline;
     }
 
-    /* School Portals Band */
+    /* School Portals Contrast Band */
     .portals-band {
-      padding: 0 0 56px;
+      padding-block: 0 60px;
     }
 
     .portals-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 28px 24px;
-      box-shadow: var(--shadow-sm);
+      background: var(--espresso-bg);
+      color: var(--espresso-text);
+      border: 1px solid var(--espresso-border);
+      border-radius: var(--radius-card);
+      padding: 28px 22px;
+      box-shadow: var(--shadow-md);
       display: grid;
       grid-template-columns: 1fr;
       gap: 28px;
@@ -577,35 +723,37 @@
     .portal-eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--indigo-soft);
-      color: var(--indigo-text);
-      border: 1px solid var(--indigo-border);
-      font-size: 0.74rem;
-      font-weight: 600;
-      margin-bottom: 12px;
+      gap: 7px;
+      padding: 4px 10px;
+      border-radius: var(--radius-tag);
+      background: var(--espresso-kicker-bg);
+      color: var(--espresso-kicker-text);
+      border: 1px solid var(--espresso-kicker-border);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
     }
 
     .portals-card h2 {
       margin: 0;
-      font-size: 1.5rem;
-      font-weight: 750;
+      font-size: 1.55rem;
+      font-weight: 800;
       letter-spacing: -0.025em;
     }
 
     .portals-card p {
       margin: 10px 0 0;
       font-size: 0.92rem;
-      color: var(--text-secondary);
+      color: var(--espresso-secondary);
       line-height: 1.6;
     }
 
     .privacy-note {
-      margin-top: 14px;
+      margin-top: 12px;
       font-size: 0.82rem !important;
-      color: var(--text-muted) !important;
+      color: var(--espresso-muted) !important;
     }
 
     .portal-actions {
@@ -615,36 +763,45 @@
       margin-top: 22px;
     }
 
+    /* Equal-size capability tiles */
     .cap-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr;
+      grid-auto-rows: 1fr;
       gap: 12px;
     }
 
-    @media (max-width: 420px) {
+    @media (min-width: 480px) {
       .cap-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
     .cap-item {
-      padding: 16px;
-      border-radius: 13px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
+      padding: 16px 18px;
+      border-radius: var(--radius-ctrl);
+      background: var(--espresso-surface);
+      border: 1px solid var(--espresso-border);
+      border-left: 3px solid var(--saffron);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100%;
+      min-width: 0;
     }
 
     .cap-item strong {
       display: block;
       font-size: 0.9rem;
-      font-weight: 650;
+      font-weight: 700;
+      color: var(--espresso-text);
       margin-bottom: 3px;
     }
 
     .cap-item span {
       display: block;
       font-size: 0.79rem;
-      color: var(--text-muted);
+      color: var(--espresso-muted);
       line-height: 1.4;
     }
 
@@ -652,7 +809,7 @@
     footer {
       border-top: 1px solid var(--border);
       background: var(--surface);
-      padding: 26px 0;
+      padding-block: 24px;
     }
 
     .footer-inner {
@@ -680,8 +837,8 @@
     .footer-links a {
       text-decoration: none;
       color: var(--text-secondary);
-      font-weight: 500;
-      transition: color 0.15s;
+      font-weight: 600;
+      transition: color 0.15s ease;
     }
 
     .footer-links a:hover {
@@ -691,15 +848,15 @@
 </head>
 <body>
   <!-- Navigation -->
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Primary navigation">
     <div class="container nav-inner">
       <a class="brand" href="#">
         <span class="brand-mark" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 64 64" fill="none">
-            <rect x="10" y="10" width="18" height="18" rx="5" stroke="#ffffff" stroke-width="5.5"></rect>
-            <rect x="36" y="10" width="18" height="18" rx="5" stroke="#ffffff" stroke-width="5.5"></rect>
-            <rect x="10" y="36" width="18" height="18" rx="5" stroke="#ffffff" stroke-width="5.5"></rect>
-            <circle cx="45" cy="45" r="7.5" fill="#ffffff"></circle>
+            <rect x="10" y="10" width="18" height="18" rx="3" stroke="#ffffff" stroke-width="5.5"></rect>
+            <rect x="36" y="10" width="18" height="18" rx="3" stroke="#ffffff" stroke-width="5.5"></rect>
+            <rect x="10" y="36" width="18" height="18" rx="3" stroke="#ffffff" stroke-width="5.5"></rect>
+            <rect x="38" y="38" width="14" height="14" rx="2" fill="#f2b84b"></rect>
           </svg>
         </span>
         <span>TMJ Classroom Solutions</span>
@@ -712,7 +869,7 @@
           <a class="nav-link" href="#contact">Contact</a>
         </div>
         <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle light or dark mode" title="Toggle theme">
-          <svg id="themeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg id="themeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
@@ -722,18 +879,21 @@
 
   <!-- Hero -->
   <header class="hero">
-    <div class="container">
-      <div class="eyebrow">Independent Software &amp; Tools</div>
-      <h1>Apps, tools, and custom school portals.</h1>
-      <p class="hero-sub">Practical software built for teachers, learners, and everyday workflows — free utilities and paid apps in one place.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#projects">Explore Projects</a>
-        <a class="btn btn-outline" href="https://www.facebook.com/profile.php?id=61591647987173" target="_blank" rel="noopener">Message on Facebook</a>
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Independent Software &amp; Tools</div>
+        <h1>Apps, tools, and custom school portals.</h1>
+        <p class="hero-sub">Practical software built for teachers, learners, and everyday workflows — free utilities and paid apps in one place.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">Explore Projects</a>
+          <a class="btn btn-outline" href="https://www.facebook.com/profile.php?id=61591647987173" target="_blank" rel="noopener">Message on Facebook</a>
+        </div>
       </div>
-      <div class="hero-meta">
+
+      <aside class="hero-panel" aria-label="Catalog summary">
         <div class="meta-item">
           <strong>4 Public Apps</strong>
-          <span>Free &amp; paid releases</span>
+          <span>Free &amp; paid releases ready to use</span>
         </div>
         <div class="meta-item">
           <strong>Offline-First</strong>
@@ -743,160 +903,152 @@
           <strong>Custom Portals</strong>
           <span>Built privately for schools</span>
         </div>
-      </div>
+      </aside>
     </div>
   </header>
 
   <!-- Projects Grid -->
-  <section class="section" id="projects">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Featured Projects</h2>
-          <p class="section-sub">Browse all publicly available tools and applications.</p>
-        </div>
-        <div class="filters" role="group" aria-label="Filter projects">
-          <button type="button" class="filter-btn active" data-filter="all">All</button>
-          <button type="button" class="filter-btn" data-filter="free">Free</button>
-          <button type="button" class="filter-btn" data-filter="paid">Paid</button>
-        </div>
-      </div>
-
-      <div class="grid" id="projectsGrid">
-        <!-- Logo QR Generator -->
-        <article class="card" data-category="free">
+  <main>
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
           <div>
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-sub">Browse all publicly available tools and applications.</p>
+          </div>
+          <div class="filters" role="group" aria-label="Filter projects">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-filter="free" aria-pressed="false">Free</button>
+            <button type="button" class="filter-btn" data-filter="paid" aria-pressed="false">Paid</button>
+          </div>
+        </div>
+
+        <div class="grid" id="projectsGrid">
+          <!-- Logo QR Generator -->
+          <article class="card" data-category="free">
             <div class="card-top">
-              <div class="card-identity">
-                <div class="app-icon" aria-hidden="true">
-                  <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
-                    <rect x="10" y="10" width="18" height="18" rx="5" stroke="#ffffff" stroke-width="5.5"></rect>
-                    <rect x="36" y="10" width="18" height="18" rx="5" stroke="#ffffff" stroke-width="5.5"></rect>
-                    <rect x="10" y="36" width="18" height="18" rx="5" stroke="#ffffff" stroke-width="5.5"></rect>
-                    <circle cx="45" cy="45" r="7.5" fill="#ffffff"></circle>
-                  </svg>
-                </div>
-                <div>
-                  <h3 class="card-title">Logo QR Generator</h3>
-                  <p class="card-platform">Web Tool · Offline</p>
-                </div>
+              <div class="app-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
+                  <rect x="10" y="10" width="18" height="18" rx="3" stroke="#ffffff" stroke-width="5.5"></rect>
+                  <rect x="36" y="10" width="18" height="18" rx="3" stroke="#ffffff" stroke-width="5.5"></rect>
+                  <rect x="10" y="36" width="18" height="18" rx="3" stroke="#ffffff" stroke-width="5.5"></rect>
+                  <rect x="38" y="38" width="14" height="14" rx="2" fill="#f2b84b"></rect>
+                </svg>
               </div>
               <span class="badge badge-free">Free</span>
             </div>
+            <hgroup class="card-header">
+              <h3 class="card-title">Logo QR Generator</h3>
+              <p class="card-platform">Web Tool · Offline</p>
+            </hgroup>
             <p class="card-desc">Paste a link, upload a logo, and instantly download a color-matched QR code as PNG or SVG.</p>
-          </div>
-          <div class="card-foot">
-            <a class="btn btn-sm btn-primary" href="./qrcode.html">Open Tool</a>
-            <a class="card-link-sub" href="./qrcode.html" download="Logo-QR-Generator.html">Download offline HTML</a>
-          </div>
-        </article>
+            <footer class="card-foot">
+              <a class="btn btn-sm btn-primary" href="./qrcode.html">Open Tool</a>
+              <div class="card-link-slot">
+                <a class="card-link-sub" href="./qrcode.html" download="Logo-QR-Generator.html">Download offline HTML</a>
+              </div>
+            </footer>
+          </article>
 
-        <!-- StashWise -->
-        <article class="card" data-category="free">
-          <div>
+          <!-- StashWise -->
+          <article class="card" data-category="free">
             <div class="card-top">
-              <div class="card-identity">
-                <div class="app-icon circle" aria-hidden="true">
-                  <img src="./assets/stashwise-logo.png" alt="StashWise logo" />
-                </div>
-                <div>
-                  <h3 class="card-title">StashWise</h3>
-                  <p class="card-platform">Windows &amp; Android</p>
-                </div>
+              <div class="app-icon pad-img">
+                <img src="./assets/stashwise-logo.png" alt="StashWise logo" />
               </div>
               <span class="badge badge-free">Free</span>
             </div>
+            <hgroup class="card-header">
+              <h3 class="card-title">StashWise</h3>
+              <p class="card-platform">Windows &amp; Android</p>
+            </hgroup>
             <p class="card-desc">Offline personal finance app for tracking accounts, budgets, bills, loans, and savings with optional sync.</p>
-          </div>
-          <div class="card-foot">
-            <a class="btn btn-sm btn-primary" href="https://tmjclassroomsolutions.github.io/stashwise-website/" target="_blank" rel="noopener">Open Website</a>
-          </div>
-        </article>
+            <footer class="card-foot">
+              <a class="btn btn-sm btn-primary" href="https://tmjclassroomsolutions.github.io/stashwise-website/" target="_blank" rel="noopener">Open Website</a>
+              <div class="card-link-slot" aria-hidden="true"></div>
+            </footer>
+          </article>
 
-        <!-- SINOP -->
-        <article class="card" data-category="paid">
-          <div>
+          <!-- SINOP -->
+          <article class="card" data-category="paid">
             <div class="card-top">
-              <div class="card-identity">
-                <div class="app-icon clean-img" aria-hidden="true">
-                  <img src="./assets/sinop-logo.png" alt="SINOP logo" />
-                </div>
-                <div>
-                  <h3 class="card-title">SINOP</h3>
-                  <p class="card-platform">Windows &amp; Android</p>
-                </div>
+              <div class="app-icon clean-img">
+                <img src="./assets/sinop-logo.png" alt="SINOP logo" />
               </div>
               <span class="badge badge-paid">Paid</span>
             </div>
+            <hgroup class="card-header">
+              <h3 class="card-title">SINOP</h3>
+              <p class="card-platform">Windows &amp; Android</p>
+            </hgroup>
             <p class="card-desc">All-in-one classroom management and teacher productivity app for attendance, grading, and lesson workflows.</p>
-          </div>
-          <div class="card-foot">
-            <a class="btn btn-sm btn-primary" href="https://tmjclassroomsolutions.github.io/sinop-website/" target="_blank" rel="noopener">Open Website</a>
-          </div>
-        </article>
+            <footer class="card-foot">
+              <a class="btn btn-sm btn-primary" href="https://tmjclassroomsolutions.github.io/sinop-website/" target="_blank" rel="noopener">Open Website</a>
+              <div class="card-link-slot" aria-hidden="true"></div>
+            </footer>
+          </article>
 
-        <!-- Daily Math Sprint -->
-        <article class="card" data-category="free">
-          <div>
+          <!-- Daily Math Sprint -->
+          <article class="card" data-category="free">
             <div class="card-top">
-              <div class="card-identity">
-                <div class="app-icon clean-img" aria-hidden="true">
-                  <img src="./assets/math-sprint-logo.png" alt="Daily Math Sprint logo" />
-                </div>
-                <div>
-                  <h3 class="card-title">Daily Math Sprint</h3>
-                  <p class="card-platform">Android APK · Math Game</p>
-                </div>
+              <div class="app-icon clean-img">
+                <img src="./assets/math-sprint-logo.png" alt="Daily Math Sprint logo" />
               </div>
               <span class="badge badge-free">Free</span>
             </div>
+            <hgroup class="card-header">
+              <h3 class="card-title">Daily Math Sprint</h3>
+              <p class="card-platform">Android APK · Math Game</p>
+            </hgroup>
             <p class="card-desc">Fast-paced daily mental math game designed to help learners build speed, focus, and accuracy.</p>
-          </div>
-          <div class="card-foot">
-            <a class="btn btn-sm btn-primary" id="mathSprintDownloadBtn" href="https://github.com/tmjclassroomsolutions/dailymathsprint_releases/releases/latest/download/DailyMathSprint-v2.4.0-universal-release.apk">Download APK</a>
-            <a class="card-link-sub" href="https://github.com/tmjclassroomsolutions/dailymathsprint_releases/releases" target="_blank" rel="noopener">All versions</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Private School Portals Section -->
-  <section class="portals-band" id="portals">
-    <div class="container">
-      <div class="portals-card">
-        <div>
-          <div class="portal-eyebrow">Custom Build · Private</div>
-          <h2>School Portals</h2>
-          <p>I also design and build tailored web portals for schools to streamline records, grading, and day-to-day administration.</p>
-          <p class="privacy-note">Live links and school details are kept private to protect student and staff data.</p>
-          <div class="portal-actions">
-            <a class="btn btn-sm btn-primary" href="https://www.facebook.com/profile.php?id=61591647987173" target="_blank" rel="noopener">Inquire on Facebook</a>
-            <a class="btn btn-sm btn-outline" href="https://www.tiktok.com/@teachermj_" target="_blank" rel="noopener">Follow on TikTok</a>
-          </div>
-        </div>
-
-        <div class="cap-grid">
-          <div class="cap-item">
-            <strong>Grades Portals</strong>
-            <span>Class records &amp; grade summaries</span>
-          </div>
-          <div class="cap-item">
-            <strong>Student Transfers</strong>
-            <span>Transfer tracking &amp; forms</span>
-          </div>
-          <div class="cap-item">
-            <strong>Attendance</strong>
-            <span>Daily logs &amp; reports</span>
-          </div>
-          <div class="cap-item">
-            <strong>School Management</strong>
-            <span>Custom admin workflows</span>
-          </div>
+            <footer class="card-foot">
+              <a class="btn btn-sm btn-primary" id="mathSprintDownloadBtn" href="https://github.com/tmjclassroomsolutions/dailymathsprint_releases/releases/latest/download/DailyMathSprint-v2.4.0-universal-release.apk">Download APK</a>
+              <div class="card-link-slot">
+                <a class="card-link-sub" href="https://github.com/tmjclassroomsolutions/dailymathsprint_releases/releases" target="_blank" rel="noopener">All versions</a>
+              </div>
+            </footer>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- Private School Portals Section -->
+    <section class="portals-band" id="portals">
+      <div class="container">
+        <div class="portals-card">
+          <div>
+            <div class="portal-eyebrow">Custom Build · Private</div>
+            <h2>School Portals</h2>
+            <p>I also design and build tailored web portals for schools to streamline records, grading, and day-to-day administration.</p>
+            <p class="privacy-note">Live links and school details are kept private to protect student and staff data.</p>
+            <div class="portal-actions">
+              <a class="btn btn-sm btn-primary" href="https://www.facebook.com/profile.php?id=61591647987173" target="_blank" rel="noopener">Inquire on Facebook</a>
+              <a class="btn btn-sm btn-outline-light" href="https://www.tiktok.com/@teachermj_" target="_blank" rel="noopener">Follow on TikTok</a>
+            </div>
+          </div>
+
+          <div class="cap-grid">
+            <div class="cap-item">
+              <strong>Grades Portals</strong>
+              <span>Class records &amp; grade summaries</span>
+            </div>
+            <div class="cap-item">
+              <strong>Student Transfers</strong>
+              <span>Transfer tracking &amp; forms</span>
+            </div>
+            <div class="cap-item">
+              <strong>Attendance</strong>
+              <span>Daily logs &amp; reports</span>
+            </div>
+            <div class="cap-item">
+              <strong>School Management</strong>
+              <span>Custom admin workflows</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <!-- Footer -->
   <footer id="contact">
@@ -914,27 +1066,29 @@
     (() => {
       // Theme toggle (default is LIGHT mode)
       const root = document.documentElement;
+      const colorMeta = document.querySelector('meta[name="color-scheme"]');
       const icon = document.getElementById('themeIcon');
       const moonPath = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
       const sunPath = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>';
 
       function applyTheme(mode) {
-        if (mode === 'dark') {
-          root.setAttribute('data-theme', 'dark');
-          icon.innerHTML = sunPath;
-        } else {
-          root.setAttribute('data-theme', 'light');
-          icon.innerHTML = moonPath;
-        }
+        root.setAttribute('data-theme', mode);
+        if (colorMeta) colorMeta.setAttribute('content', mode);
+        icon.innerHTML = mode === 'dark' ? sunPath : moonPath;
       }
 
-      const saved = localStorage.getItem('tmj_projects_theme');
+      let saved = null;
+      try {
+        saved = localStorage.getItem('tmj_projects_theme');
+      } catch (_) {}
       applyTheme(saved === 'dark' ? 'dark' : 'light');
 
       document.getElementById('themeToggle').addEventListener('click', () => {
         const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         applyTheme(next);
-        localStorage.setItem('tmj_projects_theme', next);
+        try {
+          localStorage.setItem('tmj_projects_theme', next);
+        } catch (_) {}
       });
 
       // Category filter
@@ -943,7 +1097,11 @@
       buttons.forEach((btn) => {
         btn.addEventListener('click', () => {
           const filter = btn.dataset.filter;
-          buttons.forEach((b) => b.classList.toggle('active', b === btn));
+          buttons.forEach((b) => {
+            const isActive = b === btn;
+            b.classList.toggle('active', isActive);
+            b.setAttribute('aria-pressed', String(isActive));
+          });
           cards.forEach((card) => {
             card.hidden = filter !== 'all' && card.dataset.category !== filter;
           });
