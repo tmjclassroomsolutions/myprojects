@@ -10,3 +10,9 @@ Paste a link, add an optional logo, and get a color-matched QR code you can down
 [![All Tools](https://img.shields.io/badge/Browse-All%20Free%20Tools-334155?style=for-the-badge)](https://tmjclassroomsolutions.github.io/free_stuff/)
 
 > To download the offline HTML file in 1 click, open the **[All Free Tools](https://tmjclassroomsolutions.github.io/free_stuff/)** page and click **Download**.
+
+## StashWise
+
+Free offline personal finance app for Windows and Android.
+
+[![Open StashWise](https://img.shields.io/badge/Visit-StashWise%20Website-059669?style=for-the-badge)](https://tmjclassroomsolutions.github.io/stashwise-website/)
