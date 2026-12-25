@@ -1002,7 +1002,7 @@
             </hgroup>
             <p class="card-desc">Fast-paced daily mental math game designed to help learners build speed, focus, and accuracy.</p>
             <footer class="card-foot">
-              <a class="btn btn-sm btn-primary" id="mathSprintDownloadBtn" href="https://github.com/tmjclassroomsolutions/dailymathsprint_releases/releases/latest/download/DailyMathSprint-v2.4.0-universal-release.apk">Download APK</a>
+              <a class="btn btn-sm btn-primary" href="./dailymathsprint/">Open Website</a>
               <div class="card-link-slot">
                 <a class="card-link-sub" href="https://github.com/tmjclassroomsolutions/dailymathsprint_releases/releases" target="_blank" rel="noopener">All versions</a>
               </div>
@@ -1108,23 +1108,6 @@
         });
       });
 
-      // Keep Daily Math Sprint download button pointing to the latest universal APK
-      const dmsBtn = document.getElementById('mathSprintDownloadBtn');
-      if (dmsBtn) {
-        fetch('https://api.github.com/repos/tmjclassroomsolutions/dailymathsprint_releases/releases/latest')
-          .then((res) => (res.ok ? res.json() : null))
-          .then((data) => {
-            if (!data || !Array.isArray(data.assets)) return;
-            const universal = data.assets.find((a) => /universal.*\.apk$/i.test(a.name));
-            const fallback = data.assets.find((a) => /\.apk$/i.test(a.name));
-            const target = universal || fallback;
-            if (target && target.browser_download_url) {
-              dmsBtn.href = target.browser_download_url;
-              if (data.tag_name) dmsBtn.textContent = `Download APK (${data.tag_name})`;
-            }
-          })
-          .catch(() => {});
-      }
     })();
   </script>
 </body>

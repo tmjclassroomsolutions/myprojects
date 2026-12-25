@@ -7,7 +7,7 @@
     <title>Daily Math Sprint — Official Android Download</title>
     <meta
       name="description"
-      content="Download the official Daily Math Sprint Android app by Teacher MJ. Automatically picks the right version for your phone or tablet."
+      content="Download the official Daily Math Sprint Android app by Teacher MJ. Fast-paced Grades 1–7 mental math practice with automatic phone architecture matching."
     />
     <link rel="icon" type="image/png" href="./icon.png" />
     <link rel="apple-touch-icon" href="./icon.png" />
@@ -64,7 +64,7 @@
         background: var(--bg);
         color: var(--text);
         font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-        line-height: 1.5;
+        line-height: 1.55;
         -webkit-font-smoothing: antialiased;
       }
 
@@ -74,7 +74,7 @@
 
       .wrap {
         width: 100%;
-        max-width: 960px;
+        max-width: 1040px;
         margin: 0 auto;
         padding: 0 16px;
       }
@@ -84,14 +84,14 @@
         position: sticky;
         top: 0;
         z-index: 20;
-        background: rgba(253, 250, 245, 0.88);
+        background: rgba(253, 250, 245, 0.9);
         backdrop-filter: blur(10px);
         border-bottom: 1px solid var(--border);
       }
 
       @media (prefers-color-scheme: dark) {
         header {
-          background: rgba(20, 18, 16, 0.88);
+          background: rgba(20, 18, 16, 0.9);
         }
       }
 
@@ -120,6 +120,12 @@
         border: 1px solid var(--border);
       }
 
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
       .nav-link {
         font-size: 13px;
         font-weight: 700;
@@ -135,18 +141,28 @@
         background: var(--bg-soft);
       }
 
+      .nav-hide-sm {
+        display: none;
+      }
+
+      @media (min-width: 640px) {
+        .nav-hide-sm {
+          display: inline-block;
+        }
+      }
+
       /* Hero */
       .hero {
-        padding: 36px 0 24px;
+        padding: 36px 0 28px;
         display: grid;
         grid-template-columns: 1fr;
         gap: 24px;
         align-items: center;
       }
 
-      @media (min-width: 780px) {
+      @media (min-width: 820px) {
         .hero {
-          padding: 52px 0 32px;
+          padding: 52px 0 36px;
           grid-template-columns: 1.15fr 0.85fr;
           gap: 36px;
         }
@@ -185,9 +201,23 @@
       h1 {
         margin: 0 0 10px;
         font-family: 'Fredoka', 'Plus Jakarta Sans', system-ui, sans-serif;
-        font-size: clamp(2rem, 5vw, 3rem);
+        font-size: clamp(2rem, 5vw, 3.1rem);
         line-height: 1.08;
         letter-spacing: -0.02em;
+      }
+
+      .section-title {
+        margin: 0 0 6px;
+        font-family: 'Fredoka', 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: clamp(1.45rem, 3vw, 1.9rem);
+        line-height: 1.15;
+      }
+
+      .section-sub {
+        margin: 0 0 20px;
+        color: var(--muted);
+        font-size: 14.5px;
+        max-width: 62ch;
       }
 
       .subtitle {
@@ -316,6 +346,7 @@
         font-size: 12px;
         font-weight: 600;
         color: var(--muted);
+        word-break: break-all;
       }
 
       .trust-line {
@@ -412,17 +443,33 @@
         white-space: nowrap;
       }
 
-      /* Sections */
+      /* Content Sections */
+      .section {
+        padding: 28px 0;
+        border-top: 1px solid var(--border);
+      }
+
       .grid-2 {
         display: grid;
         grid-template-columns: 1fr;
         gap: 16px;
-        margin: 16px 0 36px;
       }
 
       @media (min-width: 720px) {
         .grid-2 {
           grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      @media (min-width: 680px) {
+        .grid-3 {
+          grid-template-columns: repeat(3, 1fr);
         }
       }
 
@@ -433,10 +480,90 @@
         padding: 20px;
       }
 
-      .panel h2 {
-        margin: 0 0 12px;
+      .panel h2,
+      .panel h3 {
+        margin: 0 0 10px;
         font-family: 'Fredoka', 'Plus Jakarta Sans', system-ui, sans-serif;
+      }
+
+      .panel h2 {
         font-size: 19px;
+      }
+
+      .panel h3 {
+        font-size: 16px;
+      }
+
+      .panel p {
+        margin: 0 0 10px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .panel p:last-child {
+        margin-bottom: 0;
+      }
+
+      .content-list {
+        margin: 0;
+        padding-left: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+
+      .content-list strong {
+        color: var(--text);
+      }
+
+      /* Screenshots */
+      .shot-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      @media (min-width: 680px) {
+        .shot-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .shot-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .shot-frame {
+        border-radius: 16px;
+        overflow: hidden;
+        border: 2px solid var(--border);
+        background: var(--bg-soft);
+      }
+
+      .shot-frame img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .shot-title {
+        font-weight: 800;
+        font-size: 14px;
+        margin: 0;
+      }
+
+      .shot-desc {
+        font-size: 12.5px;
+        color: var(--muted);
+        margin: 0;
       }
 
       .steps {
@@ -467,7 +594,7 @@
 
       footer {
         border-top: 1px solid var(--border);
-        padding: 22px 0 32px;
+        padding: 24px 0 36px;
         text-align: center;
         font-size: 12.5px;
         color: var(--muted);
@@ -498,7 +625,10 @@
           <img src="./icon.png" alt="Daily Math Sprint icon" />
           <span>Daily Math Sprint</span>
         </a>
-        <nav>
+        <nav class="nav-links">
+          <a class="nav-link nav-hide-sm" href="#rationale">Rationale</a>
+          <a class="nav-link nav-hide-sm" href="#screenshots">Screenshots</a>
+          <a class="nav-link nav-hide-sm" href="#contents">Contents</a>
           <a class="nav-link" href="https://tmjclassroomsolutions.github.io/myprojects/#projects">← All Projects</a>
         </nav>
       </div>
@@ -562,28 +692,126 @@
         </aside>
       </section>
 
-      <section class="grid-2">
-        <div class="panel">
-          <h2>How to Install Safely</h2>
-          <ol class="steps">
-            <li>
-              <strong>Tap the download button above</strong>
-              <span>This page automatically picks the right version for your device—no guessing needed.</span>
-            </li>
-            <li>
-              <strong>Open the downloaded APK file</strong>
-              <span>Check your browser's Downloads bar or your phone's notification shade.</span>
-            </li>
-            <li>
-              <strong>Allow install if prompted</strong>
-              <span>Tap <em>Settings</em> → turn on <em>Allow from this source</em>, then tap <em>Install</em>.</span>
-            </li>
-          </ol>
+      <!-- Rationale -->
+      <section class="section" id="rationale">
+        <h2 class="section-title">Rationale of the Game</h2>
+        <p class="section-sub">
+          Created by Teacher MJ as a classroom-tested action research app for DepEd learners—turning short daily math drills into a habit students actually enjoy.
+        </p>
+        <div class="grid-3">
+          <div class="panel">
+            <h3>Automaticity Through Speed</h3>
+            <p>
+              When learners recall core number facts quickly and accurately, more working memory stays free for word problems, algebra, and higher-order math.
+            </p>
+          </div>
+          <div class="panel">
+            <h3>Motivation That Lasts</h3>
+            <p>
+              4-star timed sprints, daily streaks, badges, and Barya coins reward consistent effort—never luck. Enrolled students can save Barya for classroom rewards calibrated to real effort (100 Barya ≈ ₱1).
+            </p>
+          </div>
+          <div class="panel">
+            <h3>Built for Real Classrooms</h3>
+            <p>
+              Works offline on phones and tablets (including Huawei and older Android devices), supports both enrolled <strong>Students</strong> and open <strong>Players</strong>, and keeps progress safe on-device.
+            </p>
+          </div>
         </div>
+      </section>
 
-        <div class="panel">
-          <h2 id="notes-heading">What's New</h2>
-          <p class="notes" id="release-notes">Loading release notes…</p>
+      <!-- Real Screenshots -->
+      <section class="section" id="screenshots">
+        <h2 class="section-title">Inside the App</h2>
+        <p class="section-sub">
+          Real Android screenshots showing the adventure map, progress analytics, and Barya reward store.
+        </p>
+        <div class="shot-grid">
+          <figure class="shot-card">
+            <div class="shot-frame">
+              <img src="./screenshots/map.jpg" alt="Daily Math Sprint level map screen" loading="lazy" />
+            </div>
+            <figcaption>
+              <p class="shot-title">Adventure Level Map</p>
+              <p class="shot-desc">Grade-by-grade progression with star ratings, daily challenge shortcuts, and missions.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <div class="shot-frame">
+              <img src="./screenshots/progress.jpg" alt="Daily Math Sprint progress report card screen" loading="lazy" />
+            </div>
+            <figcaption>
+              <p class="shot-title">Progress Report Card</p>
+              <p class="shot-desc">Tracks course completion, XP level, average speed per question, accuracy, badges, and certificates.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <div class="shot-frame">
+              <img src="./screenshots/store.jpg" alt="Daily Math Sprint Barya Store screen" loading="lazy" />
+            </div>
+            <figcaption>
+              <p class="shot-title">Barya Store</p>
+              <p class="shot-desc">Students save earned Barya toward Streak Shields and real classroom incentives with clear progress bars.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Contents -->
+      <section class="section" id="contents">
+        <h2 class="section-title">What's Inside</h2>
+        <p class="section-sub">
+          Everything learners need to practice daily, measure fluency, and celebrate milestones.
+        </p>
+        <div class="grid-2">
+          <div class="panel">
+            <h3>Curriculum &amp; Practice</h3>
+            <ul class="content-list">
+              <li><strong>Grades 1–7 Skills:</strong> Number bonds, addition, subtraction, multiplication, division, fractions, integers, and more across 105+ levels.</li>
+              <li><strong>Timed 4-Star Sprints:</strong> Rewards both accuracy and automaticity, with instant feedback and Diamond bonuses for first-time mastery.</li>
+              <li><strong>Daily Challenge &amp; Missions:</strong> Short daily goals keep streaks alive in just a few minutes per day.</li>
+              <li><strong>Competency Checklist:</strong> Browse unlocked skills by grade and jump directly into targeted practice.</li>
+            </ul>
+          </div>
+          <div class="panel">
+            <h3>Rewards, Leaderboards &amp; Safety</h3>
+            <ul class="content-list">
+              <li><strong>Badges &amp; Trophy Room:</strong> Milestone cups and one-time badge claims with Barya rewards.</li>
+              <li><strong>Separate Leaderboards:</strong> Enrolled <em>Students</em> see their Class Leaderboard and official DepEd/DRANHS certificate; open <em>Players</em> use the Open Leaderboard and a clean achievement certificate.</li>
+              <li><strong>Teacher Sync &amp; Backup:</strong> Optional sync for enrolled classes plus safe on-device backup recovery.</li>
+              <li><strong>Zero Ads, Kid-Safe:</strong> No pop-up ads, no pay-to-win mechanics, and verified official APK downloads.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Install + Release Notes -->
+      <section class="section">
+        <div class="grid-2">
+          <div class="panel">
+            <h2>How to Install Safely</h2>
+            <ol class="steps">
+              <li>
+                <strong>Tap the download button above</strong>
+                <span>This page automatically picks the right version for your device—no guessing needed.</span>
+              </li>
+              <li>
+                <strong>Open the downloaded APK file</strong>
+                <span>Check your browser's Downloads bar or your phone's notification shade.</span>
+              </li>
+              <li>
+                <strong>Allow install if prompted</strong>
+                <span>Tap <em>Settings</em> → turn on <em>Allow from this source</em>, then tap <em>Install</em>.</span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="panel">
+            <h2 id="notes-heading">What's New</h2>
+            <p class="notes" id="release-notes">Loading release notes…</p>
+          </div>
         </div>
       </section>
     </main>
@@ -730,7 +958,6 @@
             elNotes.textContent = 'Visit GitHub Releases to view full details for this version.';
             return;
           }
-          // Strip simple markdown heading markers for clean plain-text display
           const clean = body
             .replace(/^#{1,6}\s*/gm, '')
             .replace(/\*\*(.*?)\*\*/g, '$1')
