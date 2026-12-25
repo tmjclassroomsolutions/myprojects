@@ -298,6 +298,20 @@
       flex-direction: column;
       gap: 16px;
     }
+    .dl-card.is-recommended {
+      border-color: var(--sage);
+      box-shadow: 0 18px 40px -24px rgba(74, 99, 85, 0.35);
+    }
+    .dl-item.is-recommended {
+      border-color: var(--sage);
+      background: var(--sage-soft);
+    }
+    .detect-note {
+      margin: 12px 0 0;
+      font-size: 0.82rem;
+      color: var(--muted);
+      min-height: 1.3em;
+    }
     .dl-head {
       display: flex;
       align-items: center;
@@ -440,14 +454,15 @@
           <p class="hero-sub">
             Write a raw feeling or everyday moment in English, Taglish, or Bisaya/Cebuano. Drift responds with a quiet quote or cultural word card — completely offline, with no repeats for a full year.
           </p>
-          <div class="hero-cta">
-            <a class="btn btn-primary" href="https://github.com/tmjclassroomsolutions/drift_releases/releases/download/v0.1.0/drift_0.1.0_x64-setup.exe">
+          <div class="hero-cta" id="heroCta">
+            <a class="btn btn-primary" id="primaryDl" href="https://github.com/tmjclassroomsolutions/drift_releases/releases/download/v0.1.0/drift_0.1.0_x64-setup.exe">
               Download for Windows
             </a>
-            <a class="btn btn-secondary" href="https://github.com/tmjclassroomsolutions/drift_releases/releases/download/v0.1.0/app-arm64-v8a-debug.apk">
+            <a class="btn btn-secondary" id="secondaryDl" href="https://github.com/tmjclassroomsolutions/drift_releases/releases/download/v0.1.0/app-arm64-v8a-debug.apk">
               Download for Android
             </a>
           </div>
+          <p class="detect-note" id="detectNote"></p>
         </div>
 
         <div class="sample-card" aria-label="Sample Drift reflection card">
@@ -465,40 +480,40 @@
         <p class="section-sub">Latest release: <strong>v0.1.0</strong>. Everything stays privately on your device.</p>
 
         <div class="dl-grid">
-          <div class="dl-card">
+          <div class="dl-card" id="cardWindows">
             <div class="dl-head">
               <h3>Windows Desktop</h3>
-              <span class="dl-tag">64-bit</span>
+              <span class="dl-tag" id="tagWindows">64-bit</span>
             </div>
             <p class="dl-desc">Lightweight desktop app with custom frameless title bar, Windows voice typing (Win + H), and automatic pinned taskbar icon updates.</p>
             <div class="dl-links">
-              <a class="dl-item" href="https://github.com/tmjclassroomsolutions/drift_releases/releases/download/v0.1.0/drift_0.1.0_x64-setup.exe">
+              <a class="dl-item" id="dlWinExe" href="https://github.com/tmjclassroomsolutions/drift_releases/releases/download/v0.1.0/drift_0.1.0_x64-setup.exe">
                 <strong>NSIS Setup (.exe) · Recommended</strong>
                 <span>24.10 MB</span>
               </a>
-              <a class="dl-item" href="https://github.com/tmjclassroomsolutions/drift_releases/releases/download/v0.1.0/drift_0.1.0_x64_en-US.msi">
+              <a class="dl-item" id="dlWinMsi" href="https://github.com/tmjclassroomsolutions/drift_releases/releases/download/v0.1.0/drift_0.1.0_x64_en-US.msi">
                 <strong>Windows Installer (.msi)</strong>
                 <span>24.78 MB</span>
               </a>
             </div>
           </div>
 
-          <div class="dl-card">
+          <div class="dl-card" id="cardAndroid">
             <div class="dl-head">
               <h3>Android Mobile</h3>
-              <span class="dl-tag">Split-ABI APKs</span>
+              <span class="dl-tag" id="tagAndroid">Split-ABI APKs</span>
             </div>
             <p class="dl-desc">Pick the APK that matches your phone or tablet. Most modern devices use <strong>arm64-v8a</strong>.</p>
             <div class="dl-links">
-              <a class="dl-item" href="https://github.com/tmjclassroomsolutions/drift_releases/releases/download/v0.1.0/app-arm64-v8a-debug.apk">
+              <a class="dl-item" id="dlApkArm64" href="https://github.com/tmjclassroomsolutions/drift_releases/releases/download/v0.1.0/app-arm64-v8a-debug.apk">
                 <strong>arm64-v8a · Most phones &amp; tablets</strong>
                 <span>31.03 MB</span>
               </a>
-              <a class="dl-item" href="https://github.com/tmjclassroomsolutions/drift_releases/releases/download/v0.1.0/app-armeabi-v7a-debug.apk">
+              <a class="dl-item" id="dlApkArmv7" href="https://github.com/tmjclassroomsolutions/drift_releases/releases/download/v0.1.0/app-armeabi-v7a-debug.apk">
                 <strong>armeabi-v7a · Older 32-bit devices</strong>
                 <span>31.03 MB</span>
               </a>
-              <a class="dl-item" href="https://github.com/tmjclassroomsolutions/drift_releases/releases/download/v0.1.0/app-x86_64-debug.apk">
+              <a class="dl-item" id="dlApkX86" href="https://github.com/tmjclassroomsolutions/drift_releases/releases/download/v0.1.0/app-x86_64-debug.apk">
                 <strong>x86_64 · Emulators</strong>
                 <span>31.03 MB</span>
               </a>
@@ -565,6 +580,85 @@
         applyTheme(next);
         try { localStorage.setItem('tmj_projects_theme', next); } catch (_) {}
       });
+
+      // Auto-detect device & architecture and recommend the right installer
+      const BASE = 'https://github.com/tmjclassroomsolutions/drift_releases/releases/download/v0.1.0/';
+      const primaryDl = document.getElementById('primaryDl');
+      const secondaryDl = document.getElementById('secondaryDl');
+      const detectNote = document.getElementById('detectNote');
+      const cardWin = document.getElementById('cardWindows');
+      const cardAnd = document.getElementById('cardAndroid');
+      const tagWin = document.getElementById('tagWindows');
+      const tagAnd = document.getElementById('tagAndroid');
+      const dlWinExe = document.getElementById('dlWinExe');
+      const dlApkArm64 = document.getElementById('dlApkArm64');
+      const dlApkArmv7 = document.getElementById('dlApkArmv7');
+      const dlApkX86 = document.getElementById('dlApkX86');
+
+      function applyRecommendation(rec) {
+        [cardWin, cardAnd, dlWinExe, dlApkArm64, dlApkArmv7, dlApkX86].forEach((el) => {
+          if (el) el.classList.remove('is-recommended');
+        });
+
+        if (rec.os === 'windows') {
+          primaryDl.href = BASE + 'drift_0.1.0_x64-setup.exe';
+          primaryDl.textContent = 'Download for Windows';
+          secondaryDl.href = '#download';
+          secondaryDl.textContent = 'Other downloads';
+          detectNote.textContent = 'Detected Windows · Recommended: NSIS Setup (.exe, 24.10 MB)';
+          cardWin.classList.add('is-recommended');
+          dlWinExe.classList.add('is-recommended');
+          tagWin.textContent = 'For this device';
+        } else if (rec.os === 'android') {
+          const map = {
+            'arm64-v8a': { file: 'app-arm64-v8a-debug.apk', el: dlApkArm64, label: 'arm64-v8a' },
+            'armeabi-v7a': { file: 'app-armeabi-v7a-debug.apk', el: dlApkArmv7, label: 'armeabi-v7a' },
+            'x86_64': { file: 'app-x86_64-debug.apk', el: dlApkX86, label: 'x86_64' },
+          };
+          const chosen = map[rec.abi] || map['arm64-v8a'];
+          primaryDl.href = BASE + chosen.file;
+          primaryDl.textContent = `Download for Android (${chosen.label})`;
+          secondaryDl.href = '#download';
+          secondaryDl.textContent = 'Other downloads';
+          detectNote.textContent = `Detected Android · Recommended: ${chosen.label} APK (31.03 MB)`;
+          cardAnd.classList.add('is-recommended');
+          chosen.el.classList.add('is-recommended');
+          tagAnd.textContent = 'For this device';
+        } else {
+          detectNote.textContent = 'Available for Windows (64-bit) and Android.';
+        }
+      }
+
+      async function detectDevice() {
+        const ua = (navigator.userAgent || '').toLowerCase();
+        const isAndroid = /android/.test(ua);
+        const isWindows = /windows|win32|win64/.test(ua);
+
+        if (isAndroid) {
+          let abi = 'arm64-v8a';
+          if (/x86_64|x64|amd64/.test(ua)) abi = 'x86_64';
+          else if (/armv7|armeabi/.test(ua)) abi = 'armeabi-v7a';
+          try {
+            if (navigator.userAgentData?.getHighEntropyValues) {
+              const hints = await navigator.userAgentData.getHighEntropyValues(['architecture', 'bitness']);
+              const arch = String(hints.architecture || '').toLowerCase();
+              const bits = String(hints.bitness || '');
+              if (arch === 'x86') abi = 'x86_64';
+              else if (arch === 'arm' && bits === '32') abi = 'armeabi-v7a';
+              else if (arch === 'arm') abi = 'arm64-v8a';
+            }
+          } catch (_) {}
+          return applyRecommendation({ os: 'android', abi });
+        }
+
+        if (isWindows) {
+          return applyRecommendation({ os: 'windows' });
+        }
+
+        return applyRecommendation({ os: 'other' });
+      }
+
+      detectDevice();
     })();
   </script>
 </body>
