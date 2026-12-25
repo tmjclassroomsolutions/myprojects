@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('tmj_projects_theme');
+        const mode = saved === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', mode);
+        const meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.setAttribute('content', mode);
+      } catch (_) {}
+    })();
+  </script>
+  <title>Drift — Offline Daily Journal &amp; Reflection Cards</title>
+  <meta name="description" content="Download Drift v0.1.0 for Windows and Android. An offline-first daily journal companion with 1,008 curated quote and cultural word cards in English, Taglish, and Bisaya/Cebuano." />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f3ed;
+      --surface: #fffdfb;
+      --surface-alt: #eee8dd;
+      --nav-bg: rgba(246, 243, 237, 0.88);
+      --edge: #e3dcd0;
+      --edge-strong: #cfc5b4;
+      --ink: #24211e;
+      --muted: #666159;
+      --sage: #4a6355;
+      --sage-hover: #3b5145;
+      --sage-soft: #e6eee9;
+      --sage-border: #bfd1c6;
+      --shadow: 0 24px 60px -28px rgba(36, 33, 30, 0.18), 0 4px 16px -8px rgba(36, 33, 30, 0.06);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #151412;
+      --surface: #1e1d1a;
+      --surface-alt: #282622;
+      --nav-bg: rgba(21, 20, 18, 0.88);
+      --edge: #312f2a;
+      --edge-strong: #46433c;
+      --ink: #f4f1eb;
+      --muted: #a8a298;
+      --sage: #6f947e;
+      --sage-hover: #82a891;
+      --sage-soft: rgba(111, 148, 126, 0.16);
+      --sage-border: rgba(111, 148, 126, 0.35);
+      --shadow: 0 28px 70px -30px rgba(0, 0, 0, 0.65);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(900px 520px at 10% -5%, var(--sage-soft), transparent 70%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    .serif { font-family: "Newsreader", Georgia, "Times New Roman", serif; }
+    a { color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding-inline: 20px;
+    }
+    @media (min-width: 640px) {
+      .container { padding-inline: 28px; }
+    }
+
+    /* Nav */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--edge);
+    }
+    .nav-inner {
+      min-height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--edge);
+      display: block;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-back {
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-back:hover {
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--edge-strong);
+      background: var(--surface);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--sage); }
+
+    /* Hero */
+    .hero {
+      padding-block: 48px 44px;
+    }
+    @media (min-width: 860px) {
+      .hero { padding-block: 72px 58px; }
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    @media (min-width: 860px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+        gap: 56px;
+      }
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      color: var(--sage);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.3rem, 5vw, 3.6rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+    }
+    .hero-sub {
+      margin: 16px 0 0;
+      max-width: 520px;
+      font-size: clamp(0.98rem, 1.5vw, 1.08rem);
+      color: var(--muted);
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+    .btn {
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--sage);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--sage-hover); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--edge-strong);
+    }
+    .btn-secondary:hover { border-color: var(--sage); }
+
+    /* Sample floating card */
+    .sample-card {
+      background: var(--surface);
+      border: 1px solid var(--edge);
+      border-radius: 28px;
+      padding: 44px 32px 32px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      max-width: 390px;
+      margin: 0 auto;
+    }
+    .sample-quote-mark {
+      display: block;
+      font-size: 76px;
+      line-height: 0.6;
+      color: var(--sage);
+      opacity: 0.72;
+      margin-bottom: 10px;
+      user-select: none;
+    }
+    .sample-card p.quote {
+      margin: 0;
+      font-size: 1.4rem;
+      line-height: 1.42;
+      letter-spacing: -0.012em;
+    }
+    .sample-card p.refl {
+      margin: 18px auto 0;
+      max-width: 30ch;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .sample-wm {
+      margin-top: 28px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      opacity: 0.5;
+    }
+
+    /* Downloads */
+    .section { padding-block: 44px; }
+    .section-title {
+      margin: 0 0 6px;
+      font-size: 1.9rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+    .section-sub {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .dl-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 720px) {
+      .dl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .dl-card {
+      background: var(--surface);
+      border: 1px solid var(--edge);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .dl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .dl-head h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .dl-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--sage);
+      background: var(--sage-soft);
+      border: 1px solid var(--sage-border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .dl-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .dl-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .dl-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-alt);
+      border: 1px solid transparent;
+      text-decoration: none;
+      font-size: 0.86rem;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .dl-item:hover {
+      border-color: var(--sage);
+      background: var(--surface);
+    }
+    .dl-item strong { font-weight: 600; }
+    .dl-item span {
+      color: var(--muted);
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    /* Features */
+    .feat-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 640px) {
+      .feat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 960px) {
+      .feat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--edge);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+    .feat-card strong {
+      display: block;
+      font-size: 0.94rem;
+      margin-bottom: 6px;
+    }
+    .feat-card span {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 28px;
+      border-top: 1px solid var(--edge);
+      padding-block: 24px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links a { text-decoration: none; font-weight: 500; }
+    .footer-links a:hover { color: var(--sage); }
+  </style>
+</head>
+<body>
+  <nav class="navbar" aria-label="Drift navigation">
+    <div class="container nav-inner">
+      <a class="brand" href="./">
+        <img src="./icon.png" alt="Drift logo" />
+        <span class="serif" style="font-size: 1.2rem; font-weight: 500;">drift</span>
+      </a>
+      <div class="nav-right">
+        <a class="nav-back" href="../">&larr; All Projects</a>
+        <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle light or dark mode" title="Toggle theme">
+          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">Free &amp; 100% Offline · v0.1.0</div>
+          <h1 class="serif">Just the words you needed today.</h1>
+          <p class="hero-sub">
+            Write a raw feeling or everyday moment in English, Taglish, or Bisaya/Cebuano. Drift responds with a quiet quote or cultural word card — completely offline, with no repeats for a full year.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="https://github.com/tmjclassroomsolutions/drift_releases/releases/download/v0.1.0/drift_0.1.0_x64-setup.exe">
+              Download for Windows
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/tmjclassroomsolutions/drift_releases/releases/download/v0.1.0/app-arm64-v8a-debug.apk">
+              Download for Android
+            </a>
+          </div>
+        </div>
+
+        <div class="sample-card" aria-label="Sample Drift reflection card">
+          <span class="sample-quote-mark serif" aria-hidden="true">&ldquo;</span>
+          <p class="quote serif">Years change what feels urgent, while keeping the people and places you care about close.</p>
+          <p class="refl">Notice what still feels warm and familiar right now.</p>
+          <div class="sample-wm">drift</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="section" id="download">
+      <div class="container">
+        <h2 class="section-title serif">Choose your download</h2>
+        <p class="section-sub">Latest release: <strong>v0.1.0</strong>. Everything stays privately on your device.</p>
+
+        <div class="dl-grid">
+          <div class="dl-card">
+            <div class="dl-head">
+              <h3>Windows Desktop</h3>
+              <span class="dl-tag">64-bit</span>
+            </div>
+            <p class="dl-desc">Lightweight desktop app with custom frameless title bar, Windows voice typing (Win + H), and automatic pinned taskbar icon updates.</p>
+            <div class="dl-links">
+              <a class="dl-item" href="https://github.com/tmjclassroomsolutions/drift_releases/releases/download/v0.1.0/drift_0.1.0_x64-setup.exe">
+                <strong>NSIS Setup (.exe) · Recommended</strong>
+                <span>24.10 MB</span>
+              </a>
+              <a class="dl-item" href="https://github.com/tmjclassroomsolutions/drift_releases/releases/download/v0.1.0/drift_0.1.0_x64_en-US.msi">
+                <strong>Windows Installer (.msi)</strong>
+                <span>24.78 MB</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="dl-card">
+            <div class="dl-head">
+              <h3>Android Mobile</h3>
+              <span class="dl-tag">Split-ABI APKs</span>
+            </div>
+            <p class="dl-desc">Pick the APK that matches your phone or tablet. Most modern devices use <strong>arm64-v8a</strong>.</p>
+            <div class="dl-links">
+              <a class="dl-item" href="https://github.com/tmjclassroomsolutions/drift_releases/releases/download/v0.1.0/app-arm64-v8a-debug.apk">
+                <strong>arm64-v8a · Most phones &amp; tablets</strong>
+                <span>31.03 MB</span>
+              </a>
+              <a class="dl-item" href="https://github.com/tmjclassroomsolutions/drift_releases/releases/download/v0.1.0/app-armeabi-v7a-debug.apk">
+                <strong>armeabi-v7a · Older 32-bit devices</strong>
+                <span>31.03 MB</span>
+              </a>
+              <a class="dl-item" href="https://github.com/tmjclassroomsolutions/drift_releases/releases/download/v0.1.0/app-x86_64-debug.apk">
+                <strong>x86_64 · Emulators</strong>
+                <span>31.03 MB</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 8px;">
+      <div class="container">
+        <div class="feat-grid">
+          <div class="feat-card">
+            <strong>1,008 curated cards</strong>
+            <span>Quotes and cultural words across 16 human emotions in English, Taglish, and Bisaya/Cebuano.</span>
+          </div>
+          <div class="feat-card">
+            <strong>366-day anti-repeat</strong>
+            <span>Tracks seen cards locally so daily check-ins stay fresh for an entire year.</span>
+          </div>
+          <div class="feat-card">
+            <strong>Custom backgrounds</strong>
+            <span>Preview your own photo behind any card, then copy or export as 9:16 Story or 16:9 Wallpaper.</span>
+          </div>
+          <div class="feat-card">
+            <strong>Private by default</strong>
+            <span>No accounts, no cloud sync required, and an optional 6-digit PIN app lock.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026 TMJ Classroom Solutions · Drift v0.1.0</span>
+      <div class="footer-links">
+        <a href="https://github.com/tmjclassroomsolutions/drift_releases/releases" target="_blank" rel="noopener">All Releases</a>
+        <a href="../">Back to My Projects</a>
+        <a href="https://github.com/tmjclassroomsolutions" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const colorMeta = document.querySelector('meta[name="color-scheme"]');
+      const icon = document.getElementById('themeIcon');
+      const moonPath = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+      const sunPath = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>';
+
+      function applyTheme(mode) {
+        root.setAttribute('data-theme', mode);
+        if (colorMeta) colorMeta.setAttribute('content', mode);
+        icon.innerHTML = mode === 'dark' ? sunPath : moonPath;
+      }
+
+      let saved = null;
+      try { saved = localStorage.getItem('tmj_projects_theme'); } catch (_) {}
+      applyTheme(saved === 'dark' ? 'dark' : 'light');
+
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try { localStorage.setItem('tmj_projects_theme', next); } catch (_) {}
+      });
+    })();
+  </script>
+</body>
+</html>
