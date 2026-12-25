@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free Tools — TMJ Classroom Solutions</title>
+  <title>Projects — TMJ Classroom Solutions</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Crect x='13' y='13' width='16' height='16' rx='4.5' fill='none' stroke='%23fff' stroke-width='4.5'/%3E%3Crect x='35' y='13' width='16' height='16' rx='4.5' fill='none' stroke='%23fff' stroke-width='4.5'/%3E%3Crect x='13' y='35' width='16' height='16' rx='4.5' fill='none' stroke='%23fff' stroke-width='4.5'/%3E%3Ccircle cx='43' cy='43' r='6.5' fill='%23fff'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -15,9 +15,18 @@
       --text: #0f172a;
       --text-muted: #64748b;
       --accent: #0f766e;
-      --tag-bg: #f0fdfa;
-      --tag-text: #0f766e;
-      --tag-border: #ccfbf1;
+      --free-bg: #ecfdf5;
+      --free-text: #047857;
+      --free-border: #a7f3d0;
+      --paid-bg: #fffbeb;
+      --paid-text: #b45309;
+      --paid-border: #fde68a;
+      --custom-bg: #eef2ff;
+      --custom-text: #4338ca;
+      --custom-border: #c7d2fe;
+      --tag-bg: #f1f5f9;
+      --tag-text: #475569;
+      --tag-border: #e2e8f0;
       --shadow: 0 18px 40px -22px rgba(15, 23, 42, 0.14), 0 4px 12px -6px rgba(15, 23, 42, 0.06);
     }
 
@@ -30,9 +39,18 @@
         --border-strong: #334155;
         --text: #f1f5f9;
         --text-muted: #94a3b8;
-        --tag-bg: rgba(20, 184, 166, 0.12);
-        --tag-text: #5eead4;
-        --tag-border: rgba(45, 212, 191, 0.25);
+        --free-bg: rgba(16, 185, 129, 0.14);
+        --free-text: #6ee7b7;
+        --free-border: rgba(52, 211, 153, 0.28);
+        --paid-bg: rgba(245, 158, 11, 0.14);
+        --paid-text: #fcd34d;
+        --paid-border: rgba(251, 191, 36, 0.28);
+        --custom-bg: rgba(99, 102, 241, 0.15);
+        --custom-text: #a5b4fc;
+        --custom-border: rgba(129, 140, 248, 0.3);
+        --tag-bg: rgba(148, 163, 184, 0.12);
+        --tag-text: #cbd5e1;
+        --tag-border: rgba(148, 163, 184, 0.22);
         --shadow: 0 22px 50px -20px rgba(0, 0, 0, 0.55);
       }
     }
@@ -45,9 +63,18 @@
       --border-strong: #334155;
       --text: #f1f5f9;
       --text-muted: #94a3b8;
-      --tag-bg: rgba(20, 184, 166, 0.12);
-      --tag-text: #5eead4;
-      --tag-border: rgba(45, 212, 191, 0.25);
+      --free-bg: rgba(16, 185, 129, 0.14);
+      --free-text: #6ee7b7;
+      --free-border: rgba(52, 211, 153, 0.28);
+      --paid-bg: rgba(245, 158, 11, 0.14);
+      --paid-text: #fcd34d;
+      --paid-border: rgba(251, 191, 36, 0.28);
+      --custom-bg: rgba(99, 102, 241, 0.15);
+      --custom-text: #a5b4fc;
+      --custom-border: rgba(129, 140, 248, 0.3);
+      --tag-bg: rgba(148, 163, 184, 0.12);
+      --tag-text: #cbd5e1;
+      --tag-border: rgba(148, 163, 184, 0.22);
       --shadow: 0 22px 50px -20px rgba(0, 0, 0, 0.55);
     }
 
@@ -94,12 +121,12 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
 
     h1 {
       margin: 0;
-      font-size: 1.6rem;
+      font-size: 1.65rem;
       font-weight: 750;
       letter-spacing: -0.025em;
       line-height: 1.15;
@@ -130,6 +157,39 @@
       background: var(--surface-subtle);
     }
 
+    /* Filter Pills */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      height: 32px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
     /* 2-Column Card Grid */
     .grid {
       display: grid;
@@ -155,11 +215,29 @@
       justify-content: space-between;
       gap: 18px;
       min-width: 0;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+      transition: border-color 0.16s ease;
     }
 
     .card:hover {
       border-color: var(--border-strong);
+    }
+
+    .card.wide {
+      background: var(--surface-subtle);
+      border-style: dashed;
+      border-color: var(--border-strong);
+    }
+
+    @media (min-width: 720px) {
+      .card.wide {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .card[hidden] {
+      display: none !important;
     }
 
     .card-head {
@@ -180,9 +258,14 @@
       overflow: hidden;
     }
 
-    .app-icon.logo-img {
+    .app-icon.circle {
       background: transparent;
       border-radius: 50%;
+    }
+
+    .app-icon.rounded-img {
+      background: transparent;
+      border-radius: 13px;
     }
 
     .app-icon img {
@@ -221,21 +304,45 @@
       border: 1px solid var(--tag-border);
       font-size: 0.7rem;
       font-weight: 600;
-      letter-spacing: 0.01em;
+    }
+
+    .tag.free {
+      background: var(--free-bg);
+      color: var(--free-text);
+      border-color: var(--free-border);
+    }
+
+    .tag.paid {
+      background: var(--paid-bg);
+      color: var(--paid-text);
+      border-color: var(--paid-border);
+    }
+
+    .tag.custom {
+      background: var(--custom-bg);
+      color: var(--custom-text);
+      border-color: var(--custom-border);
     }
 
     .card-desc {
-      margin: 0;
+      margin: 14px 0 0;
       font-size: 0.87rem;
       line-height: 1.5;
       color: var(--text-muted);
+    }
+
+    .portal-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
     }
 
     .card-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 9px;
-      padding-top: 2px;
+      flex-shrink: 0;
     }
 
     .btn {
@@ -243,7 +350,7 @@
       padding: 0 16px;
       border-radius: 10px;
       border: 1px solid transparent;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       font-family: inherit;
       text-decoration: none;
@@ -278,7 +385,7 @@
     /* Footer */
     footer {
       margin-top: auto;
-      padding-top: 32px;
+      padding-top: 30px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -293,7 +400,6 @@
       color: var(--text-muted);
       text-decoration: none;
       font-weight: 500;
-      transition: color 0.15s;
     }
 
     footer a:hover {
@@ -311,8 +417,8 @@
   <div class="wrap">
     <header class="topbar">
       <div>
-        <h1>Free Tools</h1>
-        <p class="subtitle">Free apps and utilities by TMJ Classroom Solutions.</p>
+        <h1>Projects</h1>
+        <p class="subtitle">Free &amp; paid apps, tools, and custom builds by TMJ Classroom Solutions.</p>
       </div>
       <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -322,8 +428,16 @@
       </button>
     </header>
 
-    <main class="grid">
-      <article class="card">
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" class="filter-btn active" data-filter="all">All</button>
+      <button type="button" class="filter-btn" data-filter="free">Free</button>
+      <button type="button" class="filter-btn" data-filter="paid">Paid</button>
+      <button type="button" class="filter-btn" data-filter="custom">Custom Portals</button>
+    </div>
+
+    <main class="grid" id="projectsGrid">
+      <!-- Logo QR Generator -->
+      <article class="card" data-category="free">
         <div>
           <div class="card-head">
             <div class="app-icon" aria-hidden="true">
@@ -337,12 +451,12 @@
             <div class="card-title-wrap">
               <h2 class="card-title">Logo QR Generator</h2>
               <div class="tag-row">
-                <span class="tag">Web Tool</span>
-                <span class="tag">Offline</span>
+                <span class="tag free">Free</span>
+                <span class="tag">Web Tool · Offline</span>
               </div>
             </div>
           </div>
-          <p class="card-desc" style="margin-top: 14px;">Paste a link, upload a logo, and download a color-matched QR code as PNG or SVG.</p>
+          <p class="card-desc">Paste a link, upload a logo, and download a color-matched QR code as PNG or SVG.</p>
         </div>
         <div class="card-actions">
           <a class="btn btn-primary" href="./qrcode.html">Open</a>
@@ -350,24 +464,100 @@
         </div>
       </article>
 
-      <article class="card">
+      <!-- StashWise -->
+      <article class="card" data-category="free">
         <div>
           <div class="card-head">
-            <div class="app-icon logo-img" aria-hidden="true">
+            <div class="app-icon circle" aria-hidden="true">
               <img src="./assets/stashwise-logo.png" alt="StashWise logo" />
             </div>
             <div class="card-title-wrap">
               <h2 class="card-title">StashWise</h2>
               <div class="tag-row">
+                <span class="tag free">Free</span>
                 <span class="tag">Windows &amp; Android</span>
-                <span class="tag">Offline</span>
               </div>
             </div>
           </div>
-          <p class="card-desc" style="margin-top: 14px;">Free offline personal finance app for tracking accounts, budgets, bills, and savings.</p>
+          <p class="card-desc">Offline personal finance app for tracking accounts, budgets, bills, and savings.</p>
         </div>
         <div class="card-actions">
           <a class="btn btn-primary" href="https://tmjclassroomsolutions.github.io/stashwise-website/" target="_blank" rel="noopener">Open Website</a>
+        </div>
+      </article>
+
+      <!-- SINOP (Paid) -->
+      <article class="card" data-category="paid">
+        <div>
+          <div class="card-head">
+            <div class="app-icon rounded-img" aria-hidden="true">
+              <img src="./assets/sinop-logo.png" alt="SINOP logo" />
+            </div>
+            <div class="card-title-wrap">
+              <h2 class="card-title">SINOP</h2>
+              <div class="tag-row">
+                <span class="tag paid">Paid</span>
+                <span class="tag">Windows &amp; Android</span>
+              </div>
+            </div>
+          </div>
+          <p class="card-desc">All-in-one classroom management and teacher productivity app for attendance, grading, and lesson workflows.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://tmjclassroomsolutions.github.io/sinop-website/" target="_blank" rel="noopener">Open Website</a>
+        </div>
+      </article>
+
+      <!-- Daily Math Sprint -->
+      <article class="card" data-category="free">
+        <div>
+          <div class="card-head">
+            <div class="app-icon rounded-img" aria-hidden="true">
+              <img src="./assets/math-sprint-logo.png" alt="Daily Math Sprint logo" />
+            </div>
+            <div class="card-title-wrap">
+              <h2 class="card-title">Daily Math Sprint</h2>
+              <div class="tag-row">
+                <span class="tag free">Free</span>
+                <span class="tag">Math Game</span>
+              </div>
+            </div>
+          </div>
+          <p class="card-desc">Fast-paced daily mental math game designed to help learners build speed and accuracy.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-secondary" href="https://github.com/tmjclassroomsolutions/Daily-Math-Sprint" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+      </article>
+
+      <!-- Custom School Portals (Privacy-safe summary) -->
+      <article class="card wide" data-category="custom">
+        <div style="min-width: 0; flex: 1;">
+          <div class="card-head">
+            <div class="app-icon" style="background: #4338ca;" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+              </svg>
+            </div>
+            <div class="card-title-wrap">
+              <h2 class="card-title">Custom School Portals</h2>
+              <div class="tag-row">
+                <span class="tag custom">Custom Build</span>
+                <span class="tag">Private</span>
+              </div>
+            </div>
+          </div>
+          <p class="card-desc">I also build private web portals tailored for schools. Links and school details are kept confidential to protect student and staff privacy.</p>
+          <div class="portal-chips">
+            <span class="tag">Grades Portals</span>
+            <span class="tag">Student Transfers</span>
+            <span class="tag">Attendance &amp; Records</span>
+            <span class="tag">School Management</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-secondary" href="https://github.com/tmjclassroomsolutions" target="_blank" rel="noopener">GitHub Profile</a>
         </div>
       </article>
     </main>
@@ -375,16 +565,17 @@
     <footer>
       <span>TMJ Classroom Solutions</span>
       <div class="footer-links">
-        <a href="https://github.com/tmjclassroomsolutions/free_stuff" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://tmjclassroomsolutions.github.io/stashwise-website/" target="_blank" rel="noopener">StashWise</a>
+        <a href="https://github.com/tmjclassroomsolutions/myprojects" target="_blank" rel="noopener">Repo</a>
+        <a href="https://github.com/tmjclassroomsolutions" target="_blank" rel="noopener">GitHub</a>
       </div>
     </footer>
   </div>
 
   <script>
     (() => {
+      // Theme toggle
       const root = document.documentElement;
-      const saved = localStorage.getItem('free_tools_theme');
+      const saved = localStorage.getItem('myprojects_theme');
       if (saved === 'light' || saved === 'dark') {
         root.setAttribute('data-theme', saved);
       }
@@ -393,7 +584,20 @@
         const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
         const next = (current ? current === 'dark' : prefersDark) ? 'light' : 'dark';
         root.setAttribute('data-theme', next);
-        localStorage.setItem('free_tools_theme', next);
+        localStorage.setItem('myprojects_theme', next);
+      });
+
+      // Category filter
+      const buttons = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('#projectsGrid .card');
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          buttons.forEach((b) => b.classList.toggle('active', b === btn));
+          cards.forEach((card) => {
+            card.hidden = filter !== 'all' && card.dataset.category !== filter;
+          });
+        });
       });
     })();
   </script>

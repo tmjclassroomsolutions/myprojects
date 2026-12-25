@@ -1,18 +1,15 @@
-# Free Stuff
+# Projects — TMJ Classroom Solutions
 
-Simple, single-file offline web tools. No sign-up, no install.
+A showcase of free and paid apps, offline tools, and custom builds.
 
-## Logo QR Generator
+[![Browse Projects](https://img.shields.io/badge/Live-Browse%20All%20Projects-0f766e?style=for-the-badge)](https://tmjclassroomsolutions.github.io/myprojects/)
 
-Paste a link, add an optional logo, and get a color-matched QR code you can download as PNG or SVG.
+## Featured
 
-[![Use Online](https://img.shields.io/badge/Use%20Online-Open%20App-0f766e?style=for-the-badge)](https://tmjclassroomsolutions.github.io/free_stuff/qrcode.html)
-[![All Tools](https://img.shields.io/badge/Browse-All%20Free%20Tools-334155?style=for-the-badge)](https://tmjclassroomsolutions.github.io/free_stuff/)
-
-> To download the offline HTML file in 1 click, open the **[All Free Tools](https://tmjclassroomsolutions.github.io/free_stuff/)** page and click **Download**.
-
-## StashWise
-
-Free offline personal finance app for Windows and Android.
-
-[![Open StashWise](https://img.shields.io/badge/Visit-StashWise%20Website-059669?style=for-the-badge)](https://tmjclassroomsolutions.github.io/stashwise-website/)
+| Project | Type | Link |
+| :--- | :--- | :--- |
+| **Logo QR Generator** | Free · Offline Web Tool | [Open](https://tmjclassroomsolutions.github.io/myprojects/qrcode.html) |
+| **StashWise** | Free · Windows & Android | [Website](https://tmjclassroomsolutions.github.io/stashwise-website/) |
+| **SINOP** | Paid · Windows & Android | [Website](https://tmjclassroomsolutions.github.io/sinop-website/) |
+| **Daily Math Sprint** | Free · Math Game | [GitHub](https://github.com/tmjclassroomsolutions/Daily-Math-Sprint) |
+| **Custom School Portals** | Custom Build · Private | Kept confidential for school & student privacy |
